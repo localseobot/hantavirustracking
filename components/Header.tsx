@@ -35,6 +35,18 @@ export default function Header() {
             Countries
           </Link>
           <Link
+            href="/news"
+            className="hidden md:inline px-3 py-1.5 rounded-md text-[#8ea4c8] hover:text-[#f0f4ff] transition"
+          >
+            News
+          </Link>
+          <Link
+            href="/blog"
+            className="hidden md:inline px-3 py-1.5 rounded-md text-[#8ea4c8] hover:text-[#f0f4ff] transition"
+          >
+            Blog
+          </Link>
+          <Link
             href="/about"
             className="hidden lg:inline px-3 py-1.5 rounded-md text-[#8ea4c8] hover:text-[#f0f4ff] transition"
           >

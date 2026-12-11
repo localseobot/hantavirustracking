@@ -52,15 +52,19 @@ jobs:
 
             **What to do with this PR**
 
-            1. Read `DATA_CHECK.md` (the only file changed by this bot).
+            1. Read `DATA_CHECK.md`. The bot also adds today's
+               headlines to `lib/data/news-archive.json` (the /news
+               archive); that file needs no review.
             2. Eyeball the "Numeric mentions" table — these are raw
                regex matches, not validated figures. Click through to
                each source to confirm.
             3. If any country's case count, deaths, or notes should
                change, edit `lib/data/countries.ts` directly on this
                branch and bump the row's `lastUpdated` to today.
-            4. If nothing needs to change today, close this PR. The
-               workflow will regenerate the digest tomorrow.
+            4. If no country figures need to change today, merge the PR
+               anyway so today's headlines are saved to the /news
+               archive. Closing it without merging loses any headlines
+               that drop out of the RSS feeds before tomorrow's run.
             5. Merging the PR commits today's digest to `main` and
                triggers a Vercel redeploy.
 
@@ -72,6 +76,7 @@ jobs:
           delete-branch: false
           add-paths: |
             DATA_CHECK.md
+            lib/data/news-archive.json
           labels: |
             data-check
             automated

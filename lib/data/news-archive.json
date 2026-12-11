@@ -1,0 +1,174 @@
+[
+  {
+    "id": "archive::hug-hondius-h2h-2026-11",
+    "publishedAt": "2026-11-13T09:00:00.000Z",
+    "source": "Geneva University Hospitals (HUG)",
+    "title": "Hantavirus on board the M/V Hondius: human-to-human transmission confirmed",
+    "url": "https://www.hug.ch/en/medias/press-release/hantavirus-board-mv-hondius-human-human-transmission-confirmed",
+    "summary": "Genome sequencing of virus from 10 of the 13 patients points to a single rodent-to-human spillover on land, followed by person-to-person spread among passengers.",
+    "tags": [
+      "research",
+      "andes",
+      "cruise"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "archive::medicalxpress-hondius-h2h-2026-11",
+    "publishedAt": "2026-11-13T12:00:00.000Z",
+    "source": "Medical Xpress",
+    "title": "Human-to-human hantavirus spread confirmed on cruise ship",
+    "url": "https://medicalxpress.com/news/2026-11-human-hantavirus-cruise-ship.html",
+    "summary": "Coverage of the Science study: the outbreak strain closely matches Andes virus circulating naturally in Argentine Patagonia.",
+    "tags": [
+      "research",
+      "andes",
+      "cruise"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "archive::rte-hondius-over-2026-07",
+    "publishedAt": "2026-07-02T15:00:00.000Z",
+    "source": "RTÉ News",
+    "title": "Outbreak of hantavirus on cruise ship in April declared over",
+    "url": "https://www.rte.ie/news/world/2026/0702/1581474-hantavirus-cruise-ship/",
+    "summary": "WHO declares the MV Hondius Andes hantavirus outbreak over after the final close contact completed quarantine and tested negative.",
+    "tags": [
+      "who",
+      "cruise",
+      "outbreak"
+    ],
+    "tier": "media",
+    "cluster": true
+  },
+  {
+    "id": "archive::azfamily-arizona-death-2026-06",
+    "publishedAt": "2026-06-03T12:00:00.000Z",
+    "source": "azfamily",
+    "title": "First hantavirus death reported in Arizona in 2026",
+    "url": "https://www.azfamily.com/2026/06/03/first-hantavirus-death-reported-arizona-2026/",
+    "summary": "Arizona's first hantavirus death of the year, a Mohave County resident, was caused by Sin Nombre virus and was not linked to the cruise ship.",
+    "tags": [
+      "usa",
+      "sin nombre"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "archive::mohave-sin-nombre-death-2026-06",
+    "publishedAt": "2026-06-01T18:00:00.000Z",
+    "source": "Mohave County Department of Public Health",
+    "title": "Mohave County Department of Public Health Confirms First Sin Nombre Hantavirus Death",
+    "url": "https://mohave.gov/news-notices/posts/mohave-county-department-of-public-health-confirms-first-sin-nombre-hantavirus-death/",
+    "summary": "A Kingman-area resident died of hantavirus pulmonary syndrome. Officials could not determine where the exposure occurred and said the public risk is low.",
+    "tags": [
+      "usa",
+      "sin nombre"
+    ],
+    "tier": "official",
+    "cluster": false
+  },
+  {
+    "id": "archive::kjzz-mohave-death-2026-06",
+    "publishedAt": "2026-06-01T20:00:00.000Z",
+    "source": "KJZZ",
+    "title": "Mohave County reports hantavirus death unrelated to recent cruise ship cases",
+    "url": "https://www.kjzz.org/science/2026-06-01/mohave-county-reports-hantavirus-death-unrelated-to-recent-cruise-ship-cases",
+    "summary": "The Arizona death involved Sin Nombre virus, carried by deer mice, a different strain from the Andes virus on the MV Hondius.",
+    "tags": [
+      "usa",
+      "sin nombre"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "archive::cpr-douglas-county-death-2026-05",
+    "publishedAt": "2026-05-18T18:00:00.000Z",
+    "source": "Colorado Public Radio",
+    "title": "Douglas County adult dies from hantavirus, health officials say there’s no link to cruise ship outbreak",
+    "url": "https://www.cpr.org/2026/05/18/douglas-county-hantavirus-death/",
+    "summary": "Colorado's first hantavirus death since 2024 was caused by Sin Nombre virus. Officials say the risk to the general public remains low.",
+    "tags": [
+      "usa",
+      "sin nombre"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "archive::cdc-han529-2026-05",
+    "publishedAt": "2026-05-18T16:00:00.000Z",
+    "source": "U.S. CDC",
+    "title": "2026 Hantavirus Outbreak: Testing for Potential Infection",
+    "url": "https://www.cdc.gov/han/php/notices/han00529.html",
+    "summary": "CDC Health Update for clinicians on testing for possible infection. Andes virus is the only hantavirus known to spread from person to person.",
+    "tags": [
+      "cdc",
+      "usa",
+      "andes"
+    ],
+    "tier": "official",
+    "cluster": true
+  },
+  {
+    "id": "archive::cdc-han528-2026-05",
+    "publishedAt": "2026-05-08T16:00:00.000Z",
+    "source": "U.S. CDC",
+    "title": "2026 Multi-country Hantavirus Cluster Linked to Cruise Ship",
+    "url": "https://www.cdc.gov/han/php/notices/han00528.html",
+    "summary": "CDC Health Advisory on the Andes virus cluster linked to the MV Hondius, with guidance for U.S. clinicians and health departments.",
+    "tags": [
+      "cdc",
+      "usa",
+      "cruise"
+    ],
+    "tier": "official",
+    "cluster": true
+  },
+  {
+    "id": "archive::kjzz-arizona-passenger-2026-05",
+    "publishedAt": "2026-05-07T18:00:00.000Z",
+    "source": "KJZZ",
+    "title": "Arizona health officials say the hantavirus does not pose a risk to the greater public",
+    "url": "https://www.kjzz.org/science/2026-05-07/no-hantavirus-risk-to-the-public-from-arizona-resident-who-was-on-cruise-officials-say",
+    "summary": "Arizona officials monitored a resident who had travelled on the MV Hondius and said there was no risk to the wider public.",
+    "tags": [
+      "usa",
+      "cruise"
+    ],
+    "tier": "media",
+    "cluster": true
+  },
+  {
+    "id": "archive::wlrn-argentina-rise-2026-05",
+    "publishedAt": "2026-05-06T12:00:00.000Z",
+    "source": "WLRN",
+    "title": "Hantavirus is on the rise in Argentina, where a stricken cruise ship began its journey",
+    "url": "https://www.wlrn.org/light/americas/2026-05-06/hantavirus-is-on-the-rise-in-argentina-where-a-stricken-cruise-ship-began-its-journey",
+    "summary": "Argentina was having an unusually severe hantavirus season when the MV Hondius departed Ushuaia.",
+    "tags": [
+      "argentina",
+      "andes"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "archive::infobae-argentina-threshold-2026-01",
+    "publishedAt": "2026-01-13T12:00:00.000Z",
+    "source": "Infobae",
+    "title": "Alerta por hantavirus: los casos entre julio y diciembre de 2025 alcanzaron el umbral crítico en Argentina",
+    "url": "https://www.infobae.com/salud/2026/01/13/alerta-por-hantavirus-los-casos-entre-julio-y-diciembre-de-2025-alcanzaron-el-umbral-critico-en-argentina/",
+    "summary": "Argentine hantavirus cases from July to December 2025 reached the alert threshold, an early sign of the severe 2025–26 season.",
+    "tags": [
+      "argentina"
+    ],
+    "tier": "media",
+    "cluster": false
+  }
+]
