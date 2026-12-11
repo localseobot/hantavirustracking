@@ -7,9 +7,9 @@ export default function Sources() {
         <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#a78bfa]">
           Data provenance
         </div>
-        <h3 className="font-syne text-xl font-bold text-[#f0f4ff] mt-0.5">
+        <h2 className="font-syne text-xl font-bold text-[#f0f4ff] mt-0.5">
           Sources & methodology
-        </h3>
+        </h2>
       </div>
 
       <p className="text-sm leading-relaxed text-[#8ea4c8] mb-4">

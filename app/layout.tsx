@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Syne, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { SITE_NAME, SITE_URL, openGraph } from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -25,20 +26,22 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Hantavirus Tracking — Global Case & Outbreak Dashboard",
   description:
-    "Real-time global hantavirus surveillance dashboard. Track confirmed cases, deaths, and case-fatality rate by country, with data compiled from WHO, CDC, ECDC, PAHO, ProMED, and national health authorities.",
-  metadataBase: new URL("https://hantavirustracking.org"),
-  openGraph: {
-    title: "Hantavirus Tracking",
+    "Daily-updated hantavirus tracker: confirmed cases, deaths and fatality rate for every reporting country, from WHO, CDC, ECDC, PAHO and health ministries.",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  // Pages that set their own openGraph replace this block, so they build
+  // theirs with `openGraph()` from lib/seo.ts to keep siteName.
+  openGraph: openGraph({
+    title: SITE_NAME,
     description:
       "Global hantavirus surveillance — cases, deaths, and outbreak intelligence on an interactive 3D globe.",
     type: "website",
-    url: "https://hantavirustracking.org",
-  },
+    url: SITE_URL,
+  }),
+  // No twitter title/description here: X falls back to each page's og:title
+  // and og:description, which keeps them page-specific.
   twitter: {
     card: "summary_large_image",
-    title: "Hantavirus Tracking",
-    description:
-      "Global hantavirus surveillance on an interactive 3D globe.",
   },
 };
 

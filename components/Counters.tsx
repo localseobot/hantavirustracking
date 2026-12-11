@@ -1,12 +1,10 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { totals } from "@/lib/data/countries";
 
 interface StatProps {
   label: string;
   value: string;
-  sub?: string;
+  sub?: ReactNode;
   accent?: string;
 }
 
@@ -27,14 +25,13 @@ function Stat({ label, value, sub, accent = "#ef4444" }: StatProps) {
   );
 }
 
-export default function Counters() {
+/** `dataAsOf` is the newest country update in the dataset (YYYY-MM-DD). */
+export default function Counters({ dataAsOf }: { dataAsOf: string }) {
   const t = totals();
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(id);
-  }, []);
+  const asOfLabel = new Date(`${dataAsOf}T12:00:00Z`).toLocaleDateString(
+    "en-US",
+    { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }
+  );
 
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
@@ -58,11 +55,11 @@ export default function Counters() {
       <Stat
         label="Case fatality rate"
         value={`${t.cfr.toFixed(2)}%`}
-        sub={`Snapshot ${now.toLocaleDateString(undefined, {
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-        })}`}
+        sub={
+          <>
+            Data as of <time dateTime={dataAsOf}>{asOfLabel}</time>
+          </>
+        }
         accent="#fb923c"
       />
     </div>

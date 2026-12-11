@@ -4,8 +4,11 @@
  *
  * Pulls the last ~24 h of items from the production /api/news endpoint
  * (which already aggregates WHO / CDC / ECDC / PAHO / Africa CDC RSS +
- * Google News with hantavirus + Hondius keyword filtering), then writes
- * `DATA_CHECK.md` as a daily review digest for the maintainer.
+ * Google News with hantavirus + Hondius keyword filtering), then:
+ *   - writes `DATA_CHECK.md` as a daily review digest for the maintainer;
+ *   - adds every live headline to `lib/data/news-archive.json`, which
+ *     powers the /news archive pages and country-page news lists, so
+ *     headlines stay on the site after they drop out of the RSS feeds.
  *
  * What it does NOT do (deliberately, for safety):
  *   - Auto-edit `lib/data/countries.ts`. Case-count parsing from RSS
@@ -28,12 +31,13 @@
  *   HOURS_WINDOW   look-back window in hours (default: 24)
  */
 
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 const NEWS_API_URL =
   process.env.NEWS_API_URL || "https://hantavirustracking.org/api/news";
 const HOURS_WINDOW = Number(process.env.HOURS_WINDOW || "24");
 const OUTPUT_FILE = "DATA_CHECK.md";
+const ARCHIVE_FILE = "lib/data/news-archive.json";
 
 const log = (...args) => console.log("[data-check]", ...args);
 
@@ -265,8 +269,9 @@ async function main() {
     "- [ ] [Argentina BIV (Boletín Integrado de Vigilancia)](https://bancos.salud.gob.ar/bancos/materiales-para-equipos-de-salud/soporte/boletines-epidemiologicos)",
     "- [ ] [Chile MINSAL Boletín Epidemiológico](https://epi.minsal.cl/)",
     "",
-    "If nothing needs to change today, close this PR — the workflow will",
-    "regenerate the digest tomorrow morning.",
+    "If no country figures need to change today, merge this PR anyway:",
+    "it also saves today's headlines to the /news archive. Closing it",
+    "without merging loses any headlines that drop out of the feeds.",
     "",
     "---",
     "",
@@ -276,12 +281,61 @@ async function main() {
 
   const report = lines.join("\n") + "\n";
   await writeFile(OUTPUT_FILE, report);
+  await updateArchive(data.items);
   log(
     `wrote ${OUTPUT_FILE} (${report.length} bytes, ` +
       `${clusterOfficial.length} official cluster items, ` +
       `${clusterMedia.length} media cluster items, ` +
       `${numericDeduped.length} numeric mentions)`
   );
+}
+
+function normalizeUrl(url) {
+  return String(url).split("?")[0].replace(/\/$/, "").toLowerCase();
+}
+
+/**
+ * Merge today's live headlines into the archive. Only items that came from
+ * a live feed are saved (seed / already-archived items are skipped), and
+ * duplicates are dropped by URL and by headline.
+ */
+async function updateArchive(items) {
+  let archive = [];
+  try {
+    archive = JSON.parse(await readFile(ARCHIVE_FILE, "utf8"));
+    if (!Array.isArray(archive)) archive = [];
+  } catch {
+    archive = [];
+  }
+  const seenUrls = new Set(archive.map((i) => normalizeUrl(i.url)));
+  const seenTitles = new Set(
+    archive.map((i) => String(i.title).toLowerCase().slice(0, 80))
+  );
+  let added = 0;
+  for (const i of items) {
+    if (i.origin !== "live" || !i.url || !i.title) continue;
+    const urlKey = normalizeUrl(i.url);
+    const titleKey = String(i.title).toLowerCase().slice(0, 80);
+    if (seenUrls.has(urlKey) || seenTitles.has(titleKey)) continue;
+    seenUrls.add(urlKey);
+    seenTitles.add(titleKey);
+    archive.push({
+      id: i.id,
+      publishedAt: i.publishedAt,
+      source: i.source,
+      ...(i.via ? { via: i.via } : {}),
+      title: i.title,
+      url: i.url,
+      summary: i.summary || "",
+      tags: Array.isArray(i.tags) ? i.tags : [],
+      tier: i.tier === "official" ? "official" : "media",
+      cluster: Boolean(i.cluster),
+    });
+    added += 1;
+  }
+  archive.sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+  await writeFile(ARCHIVE_FILE, JSON.stringify(archive, null, 2) + "\n");
+  log(`archive: +${added} new headlines (${archive.length} total)`);
 }
 
 main().catch((err) => {

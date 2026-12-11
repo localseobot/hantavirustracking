@@ -42,6 +42,25 @@ export default function Globe({
   const globeRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+  // The globe library is a ~500 KB download. Only load it once the globe
+  // is about to scroll into view, so text and tables are usable first.
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const update = () => {
@@ -64,7 +83,7 @@ export default function Globe({
       globeRef.current.controls().enableZoom = true;
       globeRef.current.pointOfView({ lat: 15, lng: 0, altitude: 2.4 }, 1500);
     }
-  }, [dimensions.width, dimensions.height]);
+  }, [dimensions.width, dimensions.height, inView]);
 
   // Focus on a selected country.
   useEffect(() => {
@@ -88,7 +107,12 @@ export default function Globe({
       ref={containerRef}
       className={fill ? "w-full h-full" : "w-full h-[560px] md:h-[640px]"}
     >
-      {dimensions.width > 0 && (
+      <p className="sr-only">
+        Interactive 3D globe of reported hantavirus cases by country. The same
+        figures are listed in the &ldquo;Cases by country&rdquo; table on the
+        homepage.
+      </p>
+      {inView && dimensions.width > 0 && (
         <GlobeGL
           ref={globeRef}
           width={dimensions.width}

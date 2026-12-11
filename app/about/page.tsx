@@ -3,17 +3,38 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SOURCES } from "@/lib/data/sources";
+import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, openGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About & methodology — Hantavirus.Tracking",
+  title: "About & methodology · Hantavirus Tracking",
   description:
     "How hantavirustracking.org compiles its data: source list, refresh cadence, daily review workflow, and editorial policy. An independent dashboard aggregating publicly accessible surveillance data.",
   alternates: { canonical: "https://hantavirustracking.org/about" },
+  openGraph: openGraph({
+    title: "About & methodology",
+    description:
+      "Where every number on hantavirustracking.org comes from: sources, refresh cadence, review workflow and editorial policy.",
+    url: `${SITE_URL}/about`,
+    type: "website",
+  }),
+};
+
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About & methodology",
+  url: `${SITE_URL}/about`,
+  isPartOf: { "@id": WEBSITE_ID },
+  about: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL },
 };
 
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
       <Header />
 
       <section className="border-b border-white/[0.07]">

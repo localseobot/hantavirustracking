@@ -8,22 +8,23 @@ import {
   HONDIUS_FACTS,
   HONDIUS_OUTCOME,
 } from "@/lib/data/outbreak-hondius";
+import { ORG_ID, SITE_NAME, SITE_URL, openGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title:
-    "MV Hondius hantavirus outbreak (concluded) — full timeline · Hantavirus.Tracking",
+    "MV Hondius hantavirus outbreak (concluded) — full timeline · Hantavirus Tracking",
   description:
     "Source-linked record of the 2026 MV Hondius cruise-ship Andes hantavirus outbreak, declared over by WHO on 2 July 2026. Final toll: 13 cases (12 confirmed, 1 probable) and 3 deaths.",
   alternates: {
     canonical: "https://hantavirustracking.org/outbreaks/mv-hondius",
   },
-  openGraph: {
+  openGraph: openGraph({
     title: "MV Hondius hantavirus outbreak (concluded) — full timeline",
     description:
       "The 2026 MV Hondius cruise-ship hantavirus outbreak, declared over by WHO on 2 July 2026: 13 cases, 3 deaths.",
-    url: "https://hantavirustracking.org/outbreaks/mv-hondius",
+    url: `${SITE_URL}/outbreaks/mv-hondius`,
     type: "article",
-  },
+  }),
 };
 
 /** "2026-07-02" → "2 July 2026" */
@@ -59,11 +60,12 @@ export default function HondiusPage() {
     headline: "MV Hondius hantavirus outbreak (concluded) — full timeline",
     datePublished: HONDIUS_TIMELINE[0].date,
     dateModified: HONDIUS_OUTCOME.lastReviewed,
-    author: { "@type": "Organization", name: "hantavirustracking.org" },
+    author: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME },
     publisher: {
       "@type": "Organization",
-      name: "hantavirustracking.org",
-      url: "https://hantavirustracking.org",
+      "@id": ORG_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
     },
     about: {
       "@type": "MedicalCondition",

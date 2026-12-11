@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NEWS } from "@/lib/data/news";
+import Link from "next/link";
 import type { NewsItem } from "@/lib/types";
+import type { NewsFeedPayload } from "@/lib/news";
 import { HONDIUS_OUTCOME } from "@/lib/data/outbreak-hondius";
 
 /** e.g. "2 July 2026". Fixed locale and UTC so server and browser render the same text. */
@@ -30,23 +31,20 @@ function timeAgo(iso: string): string {
   return months === 1 ? "1 month ago" : `${months} months ago`;
 }
 
-interface NewsResponse {
-  items: NewsItem[];
-  counts: {
-    live: number;
-    seed: number;
-    shown: number;
-    cluster: number;
-    official?: number;
-  };
-  fetchedAt: string;
-}
+type NewsResponse = NewsFeedPayload;
 
-export default function NewsFeed() {
-  const [items, setItems] = useState<NewsItem[]>(NEWS);
-  const [counts, setCounts] = useState<NewsResponse["counts"] | null>(null);
-  const [fetchedAt, setFetchedAt] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+/**
+ * `initial` is fetched on the server, so the headlines are in the page's
+ * HTML for search engines and first paint. The browser then refreshes the
+ * list from /api/news every 5 minutes.
+ */
+export default function NewsFeed({ initial }: { initial: NewsFeedPayload }) {
+  const [items, setItems] = useState<NewsItem[]>(initial.items);
+  const [counts, setCounts] = useState<NewsResponse["counts"] | null>(
+    initial.counts
+  );
+  const [fetchedAt, setFetchedAt] = useState<string | null>(initial.fetchedAt);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -69,8 +67,7 @@ export default function NewsFeed() {
         if (!cancelled) setLoading(false);
       }
     };
-    load();
-    // Re-pull every 5 min on the client too.
+    // Re-pull every 5 min on the client.
     const interval = setInterval(load, 5 * 60 * 1000);
     return () => {
       cancelled = true;
@@ -89,9 +86,9 @@ export default function NewsFeed() {
           <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#34d399]">
             Live updates
           </div>
-          <h3 className="font-syne text-xl font-bold text-[#f0f4ff] mt-0.5">
+          <h2 className="font-syne text-xl font-bold text-[#f0f4ff] mt-0.5">
             Recent surveillance reports
-          </h3>
+          </h2>
         </div>
         <div className="text-right">
           <div className="text-[10px] font-mono text-[#4a6080]">
@@ -100,6 +97,10 @@ export default function NewsFeed() {
               : `${items.length} items${
                   counts ? ` · ${counts.live} live` : ""
                 }`}
+            {" · "}
+            <Link href="/news" className="text-[#6ee7b7] hover:text-white">
+              all news →
+            </Link>
           </div>
           {fetchedAt && (
             <div
@@ -115,7 +116,7 @@ export default function NewsFeed() {
 
       {error && (
         <div className="mb-3 px-3 py-2 rounded-md border border-[#fbbf24]/30 bg-[#fbbf24]/10 text-[11px] text-[#fbbf24] font-mono">
-          Live feed offline — showing seeded items. ({error})
+          Live refresh failed — showing the last loaded items. ({error})
         </div>
       )}
 
@@ -189,6 +190,7 @@ function Section({
 function NewsCard({ item, highlight }: { item: NewsItem; highlight?: boolean }) {
   const isLive = item.origin === "live";
   const isOfficial = item.tier === "official";
+  const isAggregated = item.url.includes("news.google.com");
   return (
     <li
       className={`rounded-lg p-4 transition ${
@@ -212,6 +214,11 @@ function NewsCard({ item, highlight }: { item: NewsItem; highlight?: boolean }) 
           >
             {item.source}
           </span>
+          {item.via && (
+            <span className="text-[9px] font-mono text-[#4a6080]">
+              via {item.via}
+            </span>
+          )}
           {isOfficial && (
             <span
               className="text-[9px] font-mono uppercase tracking-[0.14em] px-1.5 py-0.5 rounded-full bg-[#a78bfa]/15 text-[#c4b5fd] border border-[#a78bfa]/30"
@@ -229,18 +236,20 @@ function NewsCard({ item, highlight }: { item: NewsItem; highlight?: boolean }) 
             </span>
           )}
         </div>
-        <span
+        <time
+          dateTime={item.publishedAt}
           className="text-[10px] font-mono text-[#4a6080]"
           suppressHydrationWarning
           title={new Date(item.publishedAt).toLocaleString()}
         >
           {timeAgo(item.publishedAt)}
-        </span>
+        </time>
       </div>
       <a
         href={item.url}
         target="_blank"
-        rel="noopener noreferrer"
+        // Aggregator redirect links aren't citations of the publisher.
+        rel={isAggregated ? "nofollow noopener noreferrer" : "noopener noreferrer"}
         className={`mt-1 block font-syne text-base font-semibold transition ${
           highlight
             ? "text-[#fecaca] hover:text-[#fee2e2]"

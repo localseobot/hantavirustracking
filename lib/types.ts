@@ -51,8 +51,13 @@ export interface NewsItem {
   tags: string[];
   /** True when this item matches active-cluster keywords (cruise / MV Hondius / etc). */
   cluster?: boolean;
-  /** Where this item came from in our pipeline ("seed" = hand-curated, "live" = RSS). */
-  origin?: "seed" | "live";
+  /**
+   * Where this item came from in our pipeline: "seed" = hand-curated,
+   * "live" = RSS right now, "archive" = saved by the daily workflow.
+   */
+  origin?: "seed" | "live" | "archive";
+  /** Aggregator the item reached us through (e.g. "Google News"), when `source` is the publisher. */
+  via?: string;
   /**
    * Source tier:
    *   - "official"  WHO / CDC / ECDC / PAHO / Africa CDC / ProMED — primary authority

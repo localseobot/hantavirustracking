@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   SEVERITY_COLOR,
   caseFatalityRate,
@@ -139,6 +140,9 @@ export default function CountryTable({
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
+          <caption className="sr-only">
+            Hantavirus cases by country, latest reports
+          </caption>
           <thead className="bg-black/20">
             <tr>
               {header("name", "Country")}
@@ -173,9 +177,15 @@ export default function CountryTable({
                         className="inline-block w-2.5 h-2.5 rounded-full"
                         style={{ background: SEVERITY_COLOR[sev] }}
                       />
-                      <span className="font-semibold text-[#f0f4ff]">
+                      <Link
+                        href={`/c/${c.iso.toLowerCase()}`}
+                        // The row click selects the country on the globe;
+                        // the link itself opens the country page.
+                        onClick={(e) => e.stopPropagation()}
+                        className="font-semibold text-[#f0f4ff] hover:text-[#fca5a5] hover:underline underline-offset-2"
+                      >
                         {c.name}
-                      </span>
+                      </Link>
                       <span className="text-[10px] text-[#4a6080] font-mono">
                         {c.iso}
                       </span>
@@ -200,7 +210,7 @@ export default function CountryTable({
                     )}
                   </td>
                   <td className="px-3 py-2.5 text-right text-[11px] text-[#4a6080] font-mono">
-                    {c.lastUpdated}
+                    <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
                   </td>
                 </tr>
               );
