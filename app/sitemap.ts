@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${BASE}/outbreaks/mv-hondius`,
       lastModified: now,
-      changeFrequency: "hourly",
+      changeFrequency: "monthly",
       priority: 0.95,
     },
     {

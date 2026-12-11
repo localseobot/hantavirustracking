@@ -6,41 +6,59 @@ import {
   HONDIUS_TIMELINE,
   HONDIUS_COUNTRIES,
   HONDIUS_FACTS,
+  HONDIUS_OUTCOME,
 } from "@/lib/data/outbreak-hondius";
 
 export const metadata: Metadata = {
   title:
-    "MV Hondius hantavirus cluster — live outbreak tracker · Hantavirus.Tracking",
+    "MV Hondius hantavirus outbreak (concluded) — full timeline · Hantavirus.Tracking",
   description:
-    "Day-by-day tracker of the 2026 MV Hondius cruise-ship hantavirus outbreak. Confirmed cases, deaths, country breakdown, and authoritative response from WHO, CDC, ECDC, PAHO, and Africa CDC.",
+    "Source-linked record of the 2026 MV Hondius cruise-ship Andes hantavirus outbreak, declared over by WHO on 2 July 2026. Final toll: 13 cases (12 confirmed, 1 probable) and 3 deaths.",
   alternates: {
     canonical: "https://hantavirustracking.org/outbreaks/mv-hondius",
   },
   openGraph: {
-    title: "MV Hondius hantavirus cluster — live outbreak tracker",
+    title: "MV Hondius hantavirus outbreak (concluded) — full timeline",
     description:
-      "Day-by-day tracker of the 2026 MV Hondius cruise-ship hantavirus outbreak.",
+      "The 2026 MV Hondius cruise-ship hantavirus outbreak, declared over by WHO on 2 July 2026: 13 cases, 3 deaths.",
     url: "https://hantavirustracking.org/outbreaks/mv-hondius",
     type: "article",
   },
 };
 
-const totalCases = HONDIUS_COUNTRIES.reduce((s, c) => s + c.cases, 0);
-const totalDeaths = HONDIUS_COUNTRIES.reduce((s, c) => s + c.deaths, 0);
+/** "2026-07-02" → "2 July 2026" */
+function formatDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+const INVOLVEMENT_LABEL: Record<
+  (typeof HONDIUS_COUNTRIES)[number]["involvement"],
+  string
+> = {
+  death: "death reported",
+  case: "case reported",
+  monitoring: "contacts monitored",
+};
 
 const SEV_COLOR: Record<NonNullable<typeof HONDIUS_TIMELINE[number]["severity"]>, string> = {
   info: "#60a5fa",
   alert: "#fbbf24",
   critical: "#ef4444",
+  resolved: "#34d399",
 };
 
 export default function HondiusPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: "MV Hondius hantavirus cluster — live outbreak tracker",
+    headline: "MV Hondius hantavirus outbreak (concluded) — full timeline",
     datePublished: HONDIUS_TIMELINE[0].date,
-    dateModified: HONDIUS_TIMELINE[HONDIUS_TIMELINE.length - 1].date,
+    dateModified: HONDIUS_OUTCOME.lastReviewed,
     author: { "@type": "Organization", name: "hantavirustracking.org" },
     publisher: {
       "@type": "Organization",
@@ -77,46 +95,70 @@ export default function HondiusPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#ef4444]/40 bg-[#ef4444]/10">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#34d399]/40 bg-[#34d399]/10">
               <span
-                className="inline-block w-1.5 h-1.5 rounded-full bg-[#ef4444] hanta-pulse"
+                className="inline-block w-1.5 h-1.5 rounded-full bg-[#34d399]"
                 aria-hidden
               />
-              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#fca5a5]">
-                Active multi-country cluster
+              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6ee7b7]">
+                Outbreak over · declared {formatDate(HONDIUS_OUTCOME.declaredOver)}
               </span>
             </span>
             <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#8ea4c8]">
-              WHO · CDC · ECDC · PAHO · Africa CDC tracking
+              Sources: WHO · CDC · ECDC · PAHO · Africa CDC
             </span>
           </div>
 
           <h1 className="font-syne text-4xl md:text-5xl font-bold tracking-tight text-[#f0f4ff]">
-            MV Hondius hantavirus cluster.
+            MV Hondius hantavirus outbreak.
           </h1>
           <p className="mt-4 max-w-3xl text-lg text-[#8ea4c8] leading-relaxed">
-            A multi-country hantavirus outbreak linked to the polar-expedition
-            cruise ship <strong>MV Hondius</strong>, with confirmed cases now
-            tracked across at least four countries. This page is a
-            chronological, source-linked record of the outbreak as
-            authoritative bulletins have appeared.
+            A multi-country Andes hantavirus outbreak linked to the
+            polar-expedition cruise ship <strong>MV Hondius</strong>, which
+            left Ushuaia, Argentina on {formatDate(HONDIUS_FACTS.departureDate)}.
+            The last new case was reported on{" "}
+            {formatDate(HONDIUS_OUTCOME.lastNewCase)}, and WHO declared the
+            outbreak over on {formatDate(HONDIUS_OUTCOME.declaredOver)}, after
+            the last close contact finished a 42-day quarantine. This page is a
+            chronological, source-linked record of the outbreak.
           </p>
 
           <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            <Stat label="Confirmed + suspected" value={totalCases.toString()} accent="#fca5a5" />
-            <Stat label="Deaths" value={totalDeaths.toString()} accent="#f87171" />
             <Stat
-              label="Countries affected"
-              value={HONDIUS_COUNTRIES.filter((c) => c.cases > 0).length.toString()}
-              accent="#fbbf24"
+              label="Total cases"
+              value={HONDIUS_OUTCOME.totalCases.toString()}
+              detail={`${HONDIUS_OUTCOME.confirmedCases} confirmed · ${HONDIUS_OUTCOME.probableCases} probable`}
+              accent="#fca5a5"
             />
             <Stat
-              label="Strain (suspected)"
-              value="Andes-like"
-              accent="#a78bfa"
+              label="Deaths"
+              value={HONDIUS_OUTCOME.deaths.toString()}
+              accent="#f87171"
+            />
+            <Stat
+              label="Last new case"
+              value={formatDate(HONDIUS_OUTCOME.lastNewCase)}
+              accent="#fbbf24"
+              small
+            />
+            <Stat
+              label="Declared over (WHO)"
+              value={formatDate(HONDIUS_OUTCOME.declaredOver)}
+              accent="#34d399"
               small
             />
           </div>
+          <p className="mt-3 text-[11px] font-mono text-[#4a6080]">
+            Final figures from{" "}
+            <a
+              href={HONDIUS_OUTCOME.source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#f0f4ff] underline-offset-2 hover:underline"
+            >
+              {HONDIUS_OUTCOME.source.org} ↗
+            </a>
+          </p>
         </div>
       </section>
 
@@ -131,14 +173,14 @@ export default function HondiusPage() {
             <Fact term="Type" value={HONDIUS_FACTS.vesselType} />
             <Fact
               term="Departed"
-              value={`${HONDIUS_FACTS.departurePort} · ${HONDIUS_FACTS.departureDate}`}
+              value={`${HONDIUS_FACTS.departurePort} · ${formatDate(HONDIUS_FACTS.departureDate)}`}
             />
             <Fact
               term="Arrived"
-              value={`${HONDIUS_FACTS.arrivalPort} · ${HONDIUS_FACTS.arrivalDate}`}
+              value={`${HONDIUS_FACTS.arrivalPort} · ${formatDate(HONDIUS_FACTS.arrivalDate)}`}
             />
             <Fact term="Aboard" value={HONDIUS_FACTS.passengersAboard} />
-            <Fact term="Suspected strain" value={HONDIUS_FACTS.suspectedStrain} />
+            <Fact term="Virus" value={HONDIUS_FACTS.virus} />
             <Fact
               term="Incubation period"
               value={HONDIUS_FACTS.incubationPeriod}
@@ -149,16 +191,23 @@ export default function HondiusPage() {
         {/* Country breakdown */}
         <section>
           <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#fca5a5] mb-2">
-            Cluster country breakdown
+            Countries involved
           </div>
           <h2 className="font-syne text-2xl font-bold text-[#f0f4ff] mb-4">
-            Where cluster cases have been reported
+            Where cases and deaths were reported
           </h2>
           <p className="text-sm text-[#8ea4c8] mb-4 max-w-3xl">
-            These counts are passengers and crew of this single voyage — they
-            are tracked separately from the global hantavirus surveillance
-            dataset on the homepage globe (which counts autochthonous cases
-            per country, including pre-outbreak Spain / UK figures).
+            WHO&apos;s final bulletin gives global totals only:{" "}
+            {HONDIUS_OUTCOME.totalCases} cases ({HONDIUS_OUTCOME.confirmedCases}{" "}
+            laboratory-confirmed, {HONDIUS_OUTCOME.probableCases} probable) and{" "}
+            {HONDIUS_OUTCOME.deaths} deaths, all among people who travelled on
+            the ship, with contacts traced in {HONDIUS_OUTCOME.contactCountries}{" "}
+            countries and territories. Earlier bulletins counted some cases by
+            nationality and others by the country that treated them, so we have
+            not been able to verify a final per-country split. The list below
+            shows each country&apos;s documented role instead of per-country
+            counts. These passengers and crew are tracked separately from the
+            global surveillance dataset on the homepage globe.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {HONDIUS_COUNTRIES.map((c) => (
@@ -175,35 +224,19 @@ export default function HondiusPage() {
                   </Link>
                   <span
                     className={`text-[10px] font-mono uppercase tracking-[0.14em] px-1.5 py-0.5 rounded-full border ${
-                      c.status === "confirmed"
+                      c.involvement === "death"
                         ? "bg-[#ef4444]/15 text-[#fca5a5] border-[#ef4444]/30"
-                        : c.status === "suspected"
+                        : c.involvement === "case"
                           ? "bg-[#fbbf24]/15 text-[#fbbf24] border-[#fbbf24]/30"
                           : "bg-[#60a5fa]/15 text-[#93c5fd] border-[#60a5fa]/30"
                     }`}
                   >
-                    {c.status}
+                    {INVOLVEMENT_LABEL[c.involvement]}
                   </span>
                 </div>
-                <div className="mt-2 flex gap-4 text-sm tabular-nums">
-                  <span className="text-[#f0f4ff]">
-                    <span className="text-[#8ea4c8] text-[11px] font-mono mr-1 uppercase tracking-[0.12em]">
-                      Cases
-                    </span>
-                    {c.cases}
-                  </span>
-                  <span className="text-[#fca5a5]">
-                    <span className="text-[#8ea4c8] text-[11px] font-mono mr-1 uppercase tracking-[0.12em]">
-                      Deaths
-                    </span>
-                    {c.deaths}
-                  </span>
-                </div>
-                {c.notes && (
-                  <p className="mt-2 text-[12.5px] text-[#8ea4c8] leading-relaxed">
-                    {c.notes}
-                  </p>
-                )}
+                <p className="mt-2 text-[12.5px] text-[#8ea4c8] leading-relaxed">
+                  {c.notes}
+                </p>
               </div>
             ))}
           </div>
@@ -215,7 +248,7 @@ export default function HondiusPage() {
             Day-by-day timeline
           </div>
           <h2 className="font-syne text-2xl font-bold text-[#f0f4ff] mb-4">
-            The cluster, in chronological order
+            The outbreak, in chronological order
           </h2>
 
           <ol className="relative border-l-2 border-white/[0.08] ml-2 space-y-6 pl-6">
@@ -272,25 +305,28 @@ export default function HondiusPage() {
           </ol>
         </section>
 
-        {/* Live news pointer */}
+        {/* Outbreak concluded */}
         <section className="rounded-xl border border-[#34d399]/20 bg-[#34d399]/5 p-5">
           <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#34d399] mb-2">
-            Live updates
+            Outbreak concluded
           </div>
           <h3 className="font-syne text-lg font-bold text-[#f0f4ff]">
-            New developments are aggregated in real time
+            No new cases since {formatDate(HONDIUS_OUTCOME.lastNewCase)}
           </h3>
           <p className="mt-2 text-sm text-[#cfd8e8] max-w-3xl leading-relaxed">
-            For items posted in the last few hours, see the{" "}
+            The U.S. CDC ended its response on{" "}
+            {formatDate(HONDIUS_OUTCOME.cdcResponseEnded)}, and WHO declared the
+            outbreak over on {formatDate(HONDIUS_OUTCOME.declaredOver)}. This
+            page is now a historical record. Andes virus still circulates
+            naturally in parts of Argentina and Chile. For current hantavirus
+            news from WHO, CDC, ECDC, PAHO, Africa CDC and the media, see the{" "}
             <Link
               href="/#news"
               className="text-[#6ee7b7] hover:text-white underline-offset-2 hover:underline"
             >
               live news section on the homepage
-            </Link>{" "}
-            — it re-pulls from WHO, CDC, ECDC, PAHO, Africa CDC, and news
-            media every 5 minutes. Items matching cruise-cluster keywords are
-            pinned at the top of that feed.
+            </Link>
+            .
           </p>
         </section>
 
@@ -321,8 +357,8 @@ export default function HondiusPage() {
         </section>
 
         <p className="text-[11px] font-mono text-[#4a6080]">
-          This page is updated as new authoritative bulletins are published.
-          See <Link className="hover:text-[#f0f4ff]" href="/about">methodology</Link> for
+          Last reviewed against WHO and CDC sources on{" "}
+          {formatDate(HONDIUS_OUTCOME.lastReviewed)}. See <Link className="hover:text-[#f0f4ff]" href="/about">methodology</Link> for
           how each event is verified before listing.
         </p>
       </main>
@@ -335,11 +371,13 @@ export default function HondiusPage() {
 function Stat({
   label,
   value,
+  detail,
   accent,
   small,
 }: {
   label: string;
   value: string;
+  detail?: string;
   accent: string;
   small?: boolean;
 }) {
@@ -358,6 +396,9 @@ function Stat({
       >
         {value}
       </div>
+      {detail && (
+        <div className="mt-1 text-[11px] font-mono text-[#8ea4c8]">{detail}</div>
+      )}
     </div>
   );
 }
