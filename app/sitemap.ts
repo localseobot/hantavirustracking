@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COUNTRIES } from "@/lib/data/countries";
 import { BLOG_POSTS } from "@/lib/data/blog";
-import { HONDIUS_TIMELINE } from "@/lib/data/outbreak-hondius";
+import { HONDIUS_OUTCOME, HONDIUS_TIMELINE } from "@/lib/data/outbreak-hondius";
 import { archiveMonths, archivedItems, monthKey, newsForCountry } from "@/lib/news";
 import {
   blogLastUpdated,
@@ -38,7 +38,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/blog`, lastModified: latest(blog) },
     {
       url: `${BASE}/outbreaks/mv-hondius`,
-      lastModified: latest(...HONDIUS_TIMELINE.map((e) => e.date)),
+      lastModified: latest(
+        HONDIUS_OUTCOME.lastReviewed,
+        ...HONDIUS_TIMELINE.map((e) => e.date)
+      ),
     },
     { url: `${BASE}/about`, lastModified: latest(ABOUT_LAST_EDITED) },
   ];
