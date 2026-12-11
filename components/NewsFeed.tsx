@@ -3,6 +3,17 @@
 import { useEffect, useState } from "react";
 import { NEWS } from "@/lib/data/news";
 import type { NewsItem } from "@/lib/types";
+import { HONDIUS_OUTCOME } from "@/lib/data/outbreak-hondius";
+
+/** e.g. "2 July 2026". Fixed locale and UTC so server and browser render the same text. */
+const HONDIUS_DECLARED_OVER = new Date(
+  `${HONDIUS_OUTCOME.declaredOver}T00:00:00Z`,
+).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 function timeAgo(iso: string): string {
   const now = new Date();
@@ -110,14 +121,14 @@ export default function NewsFeed() {
 
       {cluster.length > 0 && (
         <Section
-          dotClass="bg-[#ef4444] hanta-pulse"
-          labelClass="text-[#fca5a5]"
-          label={`Active multi-country cluster · ${cluster.length} ${
-            cluster.length === 1 ? "alert" : "alerts"
-          }`}
+          dotClass="bg-[#34d399]"
+          labelClass="text-[#6ee7b7]"
+          label={`MV Hondius outbreak · declared over ${HONDIUS_DECLARED_OVER} · ${
+            cluster.length
+          } ${cluster.length === 1 ? "item" : "items"}`}
         >
           {cluster.map((n) => (
-            <NewsCard key={n.id} item={n} highlight />
+            <NewsCard key={n.id} item={n} />
           ))}
         </Section>
       )}
