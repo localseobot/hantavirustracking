@@ -28,9 +28,9 @@ export default function TrendsChart() {
           <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#fbbf24]">
             Annual cases by region
           </div>
-          <h3 className="font-syne text-xl font-bold text-[#f0f4ff] mt-0.5">
+          <h2 className="font-syne text-xl font-bold text-[#f0f4ff] mt-0.5">
             Ten-year hantavirus trend
-          </h3>
+          </h2>
         </div>
         <div className="text-[11px] text-[#4a6080] font-mono">
           Source: WHO · ECDC · PAHO

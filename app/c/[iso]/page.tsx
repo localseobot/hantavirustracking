@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import NewsList from "@/components/NewsList";
 import { COUNTRIES } from "@/lib/data/countries";
+import { getAllNewsItems, newsForCountry } from "@/lib/news";
+import { SITE_URL, openGraph } from "@/lib/seo";
 import { source } from "@/lib/data/sources";
 import {
   SEVERITY_COLOR,
@@ -12,6 +15,9 @@ import {
   severityFromCases,
   type CountryCase,
 } from "@/lib/types";
+
+// Re-render periodically so the country's news list stays current.
+export const revalidate = 300;
 
 interface PageProps {
   params: Promise<{ iso: string }>;
@@ -29,20 +35,20 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { iso } = await params;
   const c = findCountry(iso);
-  if (!c) return { title: "Country not found — Hantavirus.Tracking" };
+  if (!c) return { title: "Country not found · Hantavirus Tracking" };
   const cfr = caseFatalityRate(c.cases, c.deaths).toFixed(1);
   return {
-    title: `Hantavirus in ${c.name} — cases, deaths, CFR · Hantavirus.Tracking`,
+    title: `Hantavirus in ${c.name} — cases, deaths, CFR · Hantavirus Tracking`,
     description: `${c.name} hantavirus surveillance: ${c.cases.toLocaleString()} confirmed cases and ${c.deaths.toLocaleString()} deaths reported for ${c.reportingYear} (CFR ${cfr}%). Strains in circulation: ${c.strains.join(", ") || "none reported"}.`,
     alternates: {
       canonical: `https://hantavirustracking.org/c/${c.iso.toLowerCase()}`,
     },
-    openGraph: {
+    openGraph: openGraph({
       title: `Hantavirus in ${c.name}`,
       description: `${c.cases.toLocaleString()} cases · ${c.deaths.toLocaleString()} deaths · CFR ${cfr}%`,
-      url: `https://hantavirustracking.org/c/${c.iso.toLowerCase()}`,
+      url: `${SITE_URL}/c/${c.iso.toLowerCase()}`,
       type: "article",
-    },
+    }),
   };
 }
 
@@ -54,6 +60,7 @@ export default async function CountryPage({ params }: PageProps) {
   const cfr = caseFatalityRate(c.cases, c.deaths);
   const sev = severityFromCases(c.cases);
   const sevColor = SEVERITY_COLOR[sev];
+  const news = newsForCountry(c, await getAllNewsItems(), 6);
 
   // Related countries (same region, excluding this one, ordered by cases).
   const related = COUNTRIES.filter(
@@ -186,7 +193,11 @@ export default async function CountryPage({ params }: PageProps) {
             })}
           </ul>
           <p className="mt-4 text-xs text-[#4a6080] max-w-3xl">
-            Last updated <strong>{c.lastUpdated}</strong>. Reviewed daily by the
+            Last updated{" "}
+            <strong>
+              <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+            </strong>
+            . Reviewed daily by the
             automated{" "}
             <Link href="/about" className="text-[#a78bfa] hover:text-[#f0f4ff]">
               data-check workflow
@@ -194,6 +205,28 @@ export default async function CountryPage({ params }: PageProps) {
             .
           </p>
         </section>
+
+        {news.length > 0 && (
+          <section>
+            <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#34d399] mb-2">
+              In the news
+            </div>
+            <div className="flex items-baseline justify-between gap-3 mb-3">
+              <h2 className="font-syne text-xl font-bold text-[#f0f4ff]">
+                Latest hantavirus news about {c.name}
+              </h2>
+              <Link
+                href="/news"
+                className="shrink-0 text-[11px] font-mono text-[#8ea4c8] hover:text-[#f0f4ff]"
+              >
+                All news →
+              </Link>
+            </div>
+            <div className="max-w-3xl">
+              <NewsList items={news} />
+            </div>
+          </section>
+        )}
 
         {related.length > 0 && (
           <section>

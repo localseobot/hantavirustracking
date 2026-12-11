@@ -11,7 +11,7 @@ import {
   type BlogBlock,
 } from "@/lib/data/blog";
 
-const BASE = "https://hantavirustracking.org";
+import { ORG_ID, SITE_NAME, SITE_URL as BASE, openGraph } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -24,20 +24,20 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return { title: "Article not found — Hantavirus.Tracking" };
+  if (!post) return { title: "Article not found · Hantavirus Tracking" };
   const url = `${BASE}/blog/${post.slug}`;
   return {
-    title: `${post.title} — Hantavirus.Tracking`,
+    title: `${post.title} · Hantavirus Tracking`,
     description: post.description,
     alternates: { canonical: url },
-    openGraph: {
+    openGraph: openGraph({
       title: post.title,
       description: post.description,
       url,
       type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt ?? post.publishedAt,
-    },
+    }),
   };
 }
 
@@ -58,10 +58,11 @@ export default async function BlogPostPage({ params }: PageProps) {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     mainEntityOfPage: `${BASE}/blog/${post.slug}`,
-    author: { "@type": "Organization", name: "hantavirustracking.org" },
+    author: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME },
     publisher: {
       "@type": "Organization",
-      name: "hantavirustracking.org",
+      "@id": ORG_ID,
+      name: SITE_NAME,
       url: BASE,
     },
     about: {

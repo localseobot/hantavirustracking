@@ -1,7 +1,7 @@
 import Counters from "./Counters";
 import UpdateCountdown from "./UpdateCountdown";
 
-export default function Hero() {
+export default function Hero({ dataAsOf }: { dataAsOf: string }) {
   return (
     <section className="relative overflow-hidden border-b border-white/[0.07]">
       <div className="mx-auto max-w-7xl px-4 md:px-6 pt-10 md:pt-16 pb-8 md:pb-10">
@@ -19,7 +19,7 @@ export default function Hero() {
         </div>
         <h1 className="font-syne text-4xl md:text-6xl font-bold tracking-tight text-[#f0f4ff] max-w-3xl">
           Global hantavirus
-          <span className="text-[#fca5a5]"> surveillance.</span>
+          <span className="text-[#fca5a5]"> case tracker.</span>
         </h1>
         <p className="mt-4 max-w-2xl text-base md:text-lg text-[#8ea4c8] leading-relaxed">
           Confirmed cases, deaths, and case-fatality rate from every reporting
@@ -28,7 +28,7 @@ export default function Hero() {
           breakdown.
         </p>
         <div className="mt-8">
-          <Counters />
+          <Counters dataAsOf={dataAsOf} />
         </div>
       </div>
     </section>

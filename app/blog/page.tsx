@@ -3,19 +3,20 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { sortedPosts, formatDate } from "@/lib/data/blog";
+import { SITE_URL, openGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Hantavirus news & analysis blog — Hantavirus.Tracking",
+  title: "Hantavirus news & analysis blog · Hantavirus Tracking",
   description:
     "Plain-language articles on recent hantavirus cases, outbreaks and research: the MV Hondius cruise-ship outbreak, U.S. Sin Nombre deaths, Argentina's 2025–26 season and more. Every article links to its sources.",
   alternates: { canonical: "https://hantavirustracking.org/blog" },
-  openGraph: {
-    title: "Hantavirus news & analysis — Hantavirus.Tracking blog",
+  openGraph: openGraph({
+    title: "Hantavirus news & analysis blog",
     description:
       "Plain-language articles on recent hantavirus cases, outbreaks and research.",
-    url: "https://hantavirustracking.org/blog",
+    url: `${SITE_URL}/blog`,
     type: "website",
-  },
+  }),
 };
 
 export default function BlogIndexPage() {

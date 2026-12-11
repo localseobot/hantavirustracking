@@ -7,22 +7,23 @@ import {
   HONDIUS_COUNTRIES,
   HONDIUS_FACTS,
 } from "@/lib/data/outbreak-hondius";
+import { ORG_ID, SITE_NAME, SITE_URL, openGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title:
-    "MV Hondius hantavirus cluster — live outbreak tracker · Hantavirus.Tracking",
+    "MV Hondius hantavirus cluster — live outbreak tracker · Hantavirus Tracking",
   description:
     "Day-by-day tracker of the 2026 MV Hondius cruise-ship hantavirus outbreak. Confirmed cases, deaths, country breakdown, and authoritative response from WHO, CDC, ECDC, PAHO, and Africa CDC.",
   alternates: {
     canonical: "https://hantavirustracking.org/outbreaks/mv-hondius",
   },
-  openGraph: {
+  openGraph: openGraph({
     title: "MV Hondius hantavirus cluster — live outbreak tracker",
     description:
       "Day-by-day tracker of the 2026 MV Hondius cruise-ship hantavirus outbreak.",
-    url: "https://hantavirustracking.org/outbreaks/mv-hondius",
+    url: `${SITE_URL}/outbreaks/mv-hondius`,
     type: "article",
-  },
+  }),
 };
 
 const totalCases = HONDIUS_COUNTRIES.reduce((s, c) => s + c.cases, 0);
@@ -41,11 +42,12 @@ export default function HondiusPage() {
     headline: "MV Hondius hantavirus cluster — live outbreak tracker",
     datePublished: HONDIUS_TIMELINE[0].date,
     dateModified: HONDIUS_TIMELINE[HONDIUS_TIMELINE.length - 1].date,
-    author: { "@type": "Organization", name: "hantavirustracking.org" },
+    author: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME },
     publisher: {
       "@type": "Organization",
-      name: "hantavirustracking.org",
-      url: "https://hantavirustracking.org",
+      "@id": ORG_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
     },
     about: {
       "@type": "MedicalCondition",

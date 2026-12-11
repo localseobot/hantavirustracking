@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { totals } from "@/lib/data/countries";
 
 export const runtime = "edge";
-export const alt = "Hantavirus.Tracking — Global outbreak dashboard";
+export const alt = "Hantavirus Tracking — Global outbreak dashboard";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

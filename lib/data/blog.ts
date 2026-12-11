@@ -111,17 +111,17 @@ export const BLOG_POSTS: BlogPost[] = [
     sources: [
       {
         org: "World Health Organization",
-        title: "Disease Outbreak News: Hantavirus outbreak linked to cruise ship travel",
+        title: "Hantavirus outbreak linked to cruise ship travel, Multi-locations",
         url: "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON604",
       },
       {
         org: "World Health Organization",
-        title: "Disease Outbreak News: Hantavirus cluster linked to cruise ship travel",
+        title: "Hantavirus cluster linked to cruise ship travel, Multi-country",
         url: "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON599",
       },
       {
         org: "U.S. CDC",
-        title: "HAN Health Advisory: 2026 Multi-country Hantavirus Cluster Linked to Cruise Ship",
+        title: "2026 Multi-country Hantavirus Cluster Linked to Cruise Ship",
         url: "https://www.cdc.gov/han/php/notices/han00528.html",
       },
       {
@@ -293,9 +293,9 @@ export const BLOG_POSTS: BlogPost[] = [
         url: "https://www.cpr.org/2026/05/18/douglas-county-hantavirus-death/",
       },
       {
-        org: "The Colorado Sun",
-        title: "Colorado reports hantavirus death unrelated to cruise ship outbreak",
-        url: "https://coloradosun.com/2026/05/18/colorado-hantavirus-death-cruise-ship/",
+        org: "Gizmodo",
+        title: "Colorado reports its first hantavirus death since 2024",
+        url: "https://gizmodo.com/colorado-reports-its-first-hantavirus-death-since-2024-2000760892",
       },
       {
         org: "Mohave County",
@@ -314,12 +314,12 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         org: "U.S. CDC",
-        title: "HAN Health Update: 2026 Hantavirus Outbreak — Testing for Potential Infection",
+        title: "2026 Hantavirus Outbreak: Testing for Potential Infection",
         url: "https://www.cdc.gov/han/php/notices/han00529.html",
       },
       {
         org: "U.S. CDC",
-        title: "Hantavirus: About, prevention and cleanup",
+        title: "Hantavirus (CDC topic page: prevention and cleanup guidance)",
         url: "https://www.cdc.gov/hantavirus/",
       },
     ],
@@ -382,7 +382,7 @@ export const BLOG_POSTS: BlogPost[] = [
     sources: [
       {
         org: "Argentina Ministerio de Salud",
-        title: "Boletín Epidemiológico Nacional — weekly updates",
+        title: "Actualización del Boletín Epidemiológico Nacional de la semana N° 19",
         url: "https://www.argentina.gob.ar/noticias/actualizacion-del-boletin-epidemiologico-nacional-de-la-semana-ndeg-19",
       },
       {
