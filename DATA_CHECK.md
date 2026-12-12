@@ -1,7 +1,7 @@
-# Daily data check — 2026-12-11
+# Daily data check — 2026-12-12
 
 _Generated automatically. Reviewed against the production `/api/news`_
-_endpoint at 2026-12-11T04:33:49.117Z._
+_endpoint at 2026-12-12T04:23:59.186Z._
 
 ## Summary
 
@@ -26,8 +26,9 @@ row on this branch and bump its `lastUpdated` to today.
 - [ ] [Argentina BIV (Boletín Integrado de Vigilancia)](https://bancos.salud.gob.ar/bancos/materiales-para-equipos-de-salud/soporte/boletines-epidemiologicos)
 - [ ] [Chile MINSAL Boletín Epidemiológico](https://epi.minsal.cl/)
 
-If nothing needs to change today, close this PR — the workflow will
-regenerate the digest tomorrow morning.
+If no country figures need to change today, merge this PR anyway:
+it also saves today's headlines to the /news archive. Closing it
+without merging loses any headlines that drop out of the feeds.
 
 ---
 
