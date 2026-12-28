@@ -13,9 +13,9 @@ import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, openGraph } from "@/lib/seo";
 // fresh for visitors and crawlers (same cadence as the upstream feed cache).
 export const revalidate = 300;
 
-const TITLE = "Hantavirus Tracking — Global Case & Outbreak Dashboard";
+const TITLE = "Hantavirus Map — Global Cases & Outbreaks by Country";
 const DESCRIPTION =
-  "Daily-updated hantavirus tracker: confirmed cases, deaths and fatality rate for every reporting country, from WHO, CDC, ECDC, PAHO and health ministries.";
+  "Interactive hantavirus map, updated daily: confirmed cases, deaths and fatality rate for every reporting country, from WHO, CDC, ECDC, PAHO and health ministries.";
 
 export const metadata: Metadata = {
   title: TITLE,

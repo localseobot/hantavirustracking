@@ -27,7 +27,7 @@ export default function HomeDashboard() {
               Interactive
             </div>
             <h2 className="font-syne text-2xl md:text-3xl font-bold text-[#f0f4ff]">
-              Global outbreak map
+              Hantavirus outbreak map
             </h2>
           </div>
           <a

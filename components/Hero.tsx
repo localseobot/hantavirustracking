@@ -19,11 +19,11 @@ export default function Hero({ dataAsOf }: { dataAsOf: string }) {
         </div>
         <h1 className="font-syne text-4xl md:text-6xl font-bold tracking-tight text-[#f0f4ff] max-w-3xl">
           Global hantavirus
-          <span className="text-[#fca5a5]"> case tracker.</span>
+          <span className="text-[#fca5a5]"> map.</span>
         </h1>
         <p className="mt-4 max-w-2xl text-base md:text-lg text-[#8ea4c8] leading-relaxed">
-          Confirmed cases, deaths, and case-fatality rate from every reporting
-          country — compiled daily from WHO, CDC, ECDC, PAHO, and national
+          An interactive hantavirus map of confirmed cases, deaths, and
+          case-fatality rate in every reporting country — compiled daily from WHO, CDC, ECDC, PAHO, and national
           ministries of health. Click any hot-spot for the full country
           breakdown.
         </p>
