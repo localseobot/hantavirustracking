@@ -94,11 +94,17 @@ function stripHtml(s: string): string {
     .trim();
 }
 
-function parseDate(s: string): string {
-  if (!s) return new Date().toISOString();
+/**
+ * ISO date, or null when it is missing, unreadable or in the future. Lists
+ * are newest first, so guessing "now" would pin an old story to the top.
+ */
+function parseDate(s: string): string | null {
   const d = new Date(s);
-  if (!Number.isNaN(d.getTime())) return d.toISOString();
-  return new Date().toISOString();
+  // A day of slack covers feeds with a wrong or missing time zone.
+  if (Number.isNaN(d.getTime()) || d.getTime() > Date.now() + 86_400_000) {
+    return null;
+  }
+  return d.toISOString();
 }
 
 function clipSummary(s: string, max = 280): string {
@@ -152,7 +158,8 @@ async function fetchFeed(source: NewsSource): Promise<NewsItem[]> {
         asString(r["dc:date"]);
       const haystack = `${title} ${summaryRaw}`;
       if (!source.topical && !HANTA_KEYWORDS.test(haystack)) continue;
-      if (!title || !link) continue;
+      const publishedAt = parseDate(dateStr);
+      if (!title || !link || !publishedAt) continue;
 
       // Google News items name the real publisher in <source> and append
       // " - Publisher" to the headline. Credit the publisher, not Google.
@@ -178,7 +185,7 @@ async function fetchFeed(source: NewsSource): Promise<NewsItem[]> {
       if (cluster && !tags.includes("cruise")) tags.push("cruise");
       items.push({
         id: `${source.id}::${id}`,
-        publishedAt: parseDate(dateStr),
+        publishedAt,
         source: org,
         via,
         title,
@@ -253,7 +260,7 @@ async function fetchLive() {
 }
 
 /**
- * Per-section caps for the homepage feed. The cluster bucket can balloon
+ * Per-type caps for the homepage feed. The cluster bucket can balloon
  * during an active outbreak (Google News floods it), so official items get
  * reserved slots that media volume can't push out.
  */
@@ -280,7 +287,7 @@ export interface NewsFeedPayload {
   fetchedAt: string;
 }
 
-/** The capped, sectioned feed used on the homepage and by /api/news. */
+/** The capped feed, newest first, used on the homepage and by /api/news. */
 export async function getNewsFeed(): Promise<NewsFeedPayload> {
   const perSource = await fetchLive();
   const live = perSource.flatMap((s) => s.items);
@@ -311,7 +318,8 @@ export async function getNewsFeed(): Promise<NewsFeedPayload> {
   const media = unique
     .filter((i) => !i.cluster && i.tier !== "official")
     .slice(0, CAP_MEDIA);
-  const ordered = [...cluster, ...official, ...media];
+  // The caps decide what is included; the reader always sees newest first.
+  const ordered = [...cluster, ...official, ...media].sort(byNewest);
 
   return {
     items: ordered,

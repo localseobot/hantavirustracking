@@ -3,9 +3,11 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import HomeDashboard from "@/components/HomeDashboard";
+import LatestUpdates from "@/components/LatestUpdates";
 import NewsFeed from "@/components/NewsFeed";
 import Sources from "@/components/Sources";
 import { getNewsFeed } from "@/lib/news";
+import { sortedPosts } from "@/lib/data/blog";
 import { dataLastUpdated } from "@/lib/freshness";
 import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, openGraph } from "@/lib/seo";
 
@@ -13,9 +15,9 @@ import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, openGraph } from "@/lib/seo";
 // fresh for visitors and crawlers (same cadence as the upstream feed cache).
 export const revalidate = 300;
 
-const TITLE = "Hantavirus Tracking — Global Case & Outbreak Dashboard";
+const TITLE = "Hantavirus Map — Global Cases & Outbreaks by Country";
 const DESCRIPTION =
-  "Daily-updated hantavirus tracker: confirmed cases, deaths and fatality rate for every reporting country, from WHO, CDC, ECDC, PAHO and health ministries.";
+  "Interactive hantavirus map, updated daily: confirmed cases, deaths and fatality rate for every reporting country, from WHO, CDC, ECDC, PAHO and health ministries.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -89,7 +91,9 @@ export default async function HomePage() {
       <Header />
       <Hero dataAsOf={dataAsOf} />
 
-      <main className="mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-14 space-y-12">
+      <main className="mx-auto w-full max-w-7xl px-4 md:px-6 py-10 md:py-14 space-y-12">
+        <LatestUpdates posts={sortedPosts()} news={news.items} />
+
         <HomeDashboard />
 
         {/* Two-up: news + sources */}

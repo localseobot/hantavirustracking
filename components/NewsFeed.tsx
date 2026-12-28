@@ -75,10 +75,6 @@ export default function NewsFeed({ initial }: { initial: NewsFeedPayload }) {
     };
   }, []);
 
-  const cluster = items.filter((i) => i.cluster);
-  const official = items.filter((i) => !i.cluster && i.tier === "official");
-  const media = items.filter((i) => !i.cluster && i.tier !== "official");
-
   return (
     <div className="rounded-xl border border-white/[0.07] bg-[#0e1628]/60 p-5">
       <div className="flex items-baseline justify-between mb-4">
@@ -120,69 +116,18 @@ export default function NewsFeed({ initial }: { initial: NewsFeedPayload }) {
         </div>
       )}
 
-      {cluster.length > 0 && (
-        <Section
-          dotClass="bg-[#34d399]"
-          labelClass="text-[#6ee7b7]"
-          label={`MV Hondius outbreak · declared over ${HONDIUS_DECLARED_OVER} · ${
-            cluster.length
-          } ${cluster.length === 1 ? "item" : "items"}`}
-        >
-          {cluster.map((n) => (
-            <NewsCard key={n.id} item={n} />
-          ))}
-        </Section>
+      {items.some((i) => i.cluster) && (
+        <p className="mb-3 text-[11px] font-mono text-[#6ee7b7]">
+          The MV Hondius outbreak was declared over {HONDIUS_DECLARED_OVER}.
+        </p>
       )}
 
-      {official.length > 0 && (
-        <Section
-          dotClass="bg-[#a78bfa]"
-          labelClass="text-[#c4b5fd]"
-          label={`Official advisories · ${official.length}`}
-        >
-          {official.map((n) => (
-            <NewsCard key={n.id} item={n} />
-          ))}
-        </Section>
-      )}
-
-      {media.length > 0 && (
-        <Section
-          dotClass="bg-[#34d399]"
-          labelClass="text-[#6ee7b7]"
-          label={`News media · ${media.length}`}
-        >
-          {media.map((n) => (
-            <NewsCard key={n.id} item={n} />
-          ))}
-        </Section>
-      )}
-    </div>
-  );
-}
-
-function Section({
-  label,
-  dotClass,
-  labelClass,
-  children,
-}: {
-  label: string;
-  dotClass: string;
-  labelClass: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="mb-5 last:mb-0">
-      <div className="flex items-center gap-2 mb-2">
-        <span className={`inline-block w-1.5 h-1.5 rounded-full ${dotClass}`} />
-        <span
-          className={`text-[10px] font-mono uppercase tracking-[0.16em] ${labelClass}`}
-        >
-          {label}
-        </span>
-      </div>
-      <ul className="space-y-2">{children}</ul>
+      {/* Already sorted newest first by getNewsFeed(). */}
+      <ul className="space-y-2">
+        {items.map((n) => (
+          <NewsCard key={n.id} item={n} />
+        ))}
+      </ul>
     </div>
   );
 }
