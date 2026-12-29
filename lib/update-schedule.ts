@@ -1,13 +1,9 @@
 /**
- * Data refresh cadence for the dashboard.
+ * Schedule for the daily source check (`.github/workflows/daily-data-check.yml`).
  *
- * The dataset in `lib/data/countries.ts` is curated from WHO / ECDC /
- * PAHO / Africa CDC / national-MoH bulletins. During the active
- * outbreak we land a refresh every day at 12:00 UTC — early enough
- * to capture overnight bulletins from the Americas (PAHO, Argentina,
- * Chile) and aligned with the start of the European public-health
- * working day. The public-facing countdown reads off these constants
- * so the page never lies about its own staleness.
+ * The check scans bulletins and news and prepares a digest for review. It
+ * does not change the figures in `lib/data/countries.ts`; those change only
+ * when a new report is published and a maintainer updates the row.
  */
 
 export const UPDATE_HOUR_UTC = 12;
@@ -23,7 +19,7 @@ export interface CountdownParts {
 }
 
 /**
- * Returns the timestamp of the next scheduled daily refresh, expressed as a
+ * Returns the timestamp of the next scheduled daily source check, expressed as a
  * Date in UTC. If `now` is before today's UPDATE_HOUR_UTC the target is
  * today at that hour; otherwise it rolls to tomorrow at that hour.
  */

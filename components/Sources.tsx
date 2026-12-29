@@ -15,8 +15,8 @@ export default function Sources() {
       <p className="text-sm leading-relaxed text-[#8ea4c8] mb-4">
         Country-level case and fatality figures are compiled from official
         public-health authorities and peer-reviewed surveillance bulletins.
-        Where an authority publishes only a range, the midpoint is used and
-        flagged in the country detail. WHO baseline estimates put the global
+        Figures we could not match to a published report are labelled as
+        unconfirmed estimates in the country detail. WHO baseline estimates put the global
         annual hantavirus burden at{" "}
         <span className="text-[#fca5a5] font-semibold">
           10,000 – 100,000 cases

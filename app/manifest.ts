@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: SITE_NAME,
     short_name: "Hantavirus",
     description:
-      "Daily-updated global hantavirus tracker: cases, deaths and fatality rate by country.",
+      "Global hantavirus tracker: cases, deaths and fatality rate by country, from published health reports.",
     start_url: "/",
     display: "standalone",
     background_color: "#080d1a",

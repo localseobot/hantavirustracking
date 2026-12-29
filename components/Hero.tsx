@@ -29,8 +29,8 @@ export default function Hero({ dataAsOf }: { dataAsOf: string }) {
         </h1>
         <p className="mt-4 max-w-2xl text-base md:text-lg text-[#8ea4c8] leading-relaxed">
           An interactive hantavirus map of confirmed cases, deaths, and
-          case-fatality rate in every reporting country — compiled daily from WHO, CDC, ECDC, PAHO, and national
-          ministries of health. Click any hot-spot for the full country
+          case-fatality rate in every reporting country — compiled from the latest
+          published reports by PAHO, ECDC, and national health authorities. Click any hot-spot for the full country
           breakdown.
         </p>
         <div className="mt-8">

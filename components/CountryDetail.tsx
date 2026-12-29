@@ -133,7 +133,7 @@ export default function CountryDetail({
       </div>
 
       <div className="mt-4 text-[10px] font-mono text-[#4a6080] border-t border-white/[0.05] pt-3">
-        Last updated {country.lastUpdated}
+        Figures dated {country.lastUpdated}
       </div>
     </div>
   );

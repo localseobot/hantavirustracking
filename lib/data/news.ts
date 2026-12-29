@@ -52,7 +52,7 @@ export const NEWS: NewsItem[] = [
     title: "CDC posts updated HPS surveillance summary",
     url: "https://www.cdc.gov/hantavirus/data-research/index.html",
     summary:
-      "CDC's annual HPS data brief shows 47 confirmed cases in 2025 with 16 deaths, consistent with the post-2010 baseline.",
+      "CDC tracks hantavirus disease reported by U.S. states. For 2025, PAHO's December 2026 alert lists 43 confirmed U.S. cases and 7 deaths.",
     tags: ["usa", "cdc"],
   },
 ];

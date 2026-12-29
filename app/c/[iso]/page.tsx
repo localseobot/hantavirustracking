@@ -193,12 +193,12 @@ export default async function CountryPage({ params }: PageProps) {
             })}
           </ul>
           <p className="mt-4 text-xs text-[#4a6080] max-w-3xl">
-            Last updated{" "}
+            Figures dated{" "}
             <strong>
               <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
             </strong>
-            . Reviewed daily by the
-            automated{" "}
+            . New bulletins and news are
+            scanned daily by our automated{" "}
             <Link href="/about" className="text-[#a78bfa] hover:text-[#f0f4ff]">
               data-check workflow
             </Link>

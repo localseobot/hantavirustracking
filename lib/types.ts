@@ -34,11 +34,7 @@ export interface CountryCase {
 
 export interface TimelinePoint {
   year: number;
-  americas: number;
-  asia: number;
-  europe: number;
-  africa: number;
-  oceania: number;
+  cases: number;
 }
 
 export interface NewsItem {
