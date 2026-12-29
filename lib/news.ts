@@ -157,7 +157,6 @@ async function fetchFeed(source: NewsSource): Promise<NewsItem[]> {
         asString(r.updated) ||
         asString(r["dc:date"]);
       const haystack = `${title} ${summaryRaw}`;
-      if (!source.topical && !HANTA_KEYWORDS.test(haystack)) continue;
       const publishedAt = parseDate(dateStr);
       if (!title || !link || !publishedAt) continue;
 
@@ -172,6 +171,8 @@ async function fetchFeed(source: NewsSource): Promise<NewsItem[]> {
         const suffix = ` - ${publisher}`;
         if (title.endsWith(suffix)) title = title.slice(0, -suffix.length);
       }
+      // Checked after the publisher is removed, so its name can't match.
+      if (!HANTA_KEYWORDS.test(source.headlineOnly ? title : haystack)) continue;
 
       // Google News descriptions are just the headline again as a link list.
       let summary = clipSummary(stripHtml(summaryRaw));
@@ -240,12 +241,17 @@ function seedItems(): NewsItem[] {
   }));
 }
 
-/** Items saved by the daily workflow. */
+/**
+ * Items saved by the daily workflow. Media headlines are re-checked because
+ * some were saved before off-topic search results were filtered out.
+ */
 export function archiveItems(): NewsItem[] {
-  return (ARCHIVE_JSON as NewsItem[]).map((n) => ({
-    ...n,
-    origin: "archive" as const,
-  }));
+  return (ARCHIVE_JSON as NewsItem[])
+    .filter((n) => n.tier === "official" || HANTA_KEYWORDS.test(n.title))
+    .map((n) => ({
+      ...n,
+      origin: "archive" as const,
+    }));
 }
 
 async function fetchLive() {

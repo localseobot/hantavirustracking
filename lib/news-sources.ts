@@ -26,8 +26,11 @@ export interface NewsSource {
   org: string;
   /** Public RSS / Atom URL — must be live-probed before adding. */
   url: string;
-  /** Set true for narrow feeds that are already topical (skip keyword filtering). */
-  topical?: boolean;
+  /**
+   * Set true for search feeds, which return any article mentioning the term
+   * somewhere in its text. Only the headline is checked against the keywords.
+   */
+  headlineOnly?: boolean;
   /** Tags to attach to every item from this source. */
   defaultTags?: string[];
   /**
@@ -92,7 +95,7 @@ export const NEWS_SOURCES: NewsSource[] = [
     id: "google-news",
     org: "Google News",
     url: "https://news.google.com/rss/search?q=hantavirus&hl=en-US&gl=US&ceid=US:en",
-    topical: true,
+    headlineOnly: true,
     defaultTags: ["news"],
     tier: "media",
   },
@@ -100,7 +103,7 @@ export const NEWS_SOURCES: NewsSource[] = [
     id: "google-news-cruise",
     org: "Google News",
     url: "https://news.google.com/rss/search?q=hantavirus+cruise+%22MV+Hondius%22&hl=en-US&gl=US&ceid=US:en",
-    topical: true,
+    headlineOnly: true,
     defaultTags: ["cruise", "news"],
     tier: "media",
   },
@@ -108,13 +111,13 @@ export const NEWS_SOURCES: NewsSource[] = [
 
 /**
  * Keyword regex for broad feeds. Includes:
- *  - Generic hantavirus terms + strain names + clinical syndrome codes.
+ *  - Generic hantavirus terms (incl. plurals, "hantavirosis") + strain names + clinical syndrome codes.
  *  - Outbreak-specific identifiers (MV Hondius) so authority statements
  *    that name the ship without spelling "hantavirus" aren't dropped.
  *    Add a new outbreak's identifier here when a fresh cluster emerges.
  */
 export const HANTA_KEYWORDS =
-  /\bhanta(?:virus)?\b|\bhantaan\b|\bandes virus\b|\bsin nombre\b|\bpuumala\b|\bseoul virus\b|\bdobrava\b|\bHFRS\b|\bHCPS\b|\bHPS\b|\bMV Hondius\b|\bM\/V Hondius\b|\bHondius\b/i;
+  /\bhanta(?:an|vir\w*)?\b|\bandes virus\b|\bsin nombre\b|\bpuumala\b|\bseoul virus\b|\bdobrava\b|\bHFRS\b|\bHCPS\b|\bHPS\b|\bMV Hondius\b|\bM\/V Hondius\b|\bHondius\b/i;
 
 /** Items mentioning these get pinned to the top of the feed. */
 export const CLUSTER_KEYWORDS =
