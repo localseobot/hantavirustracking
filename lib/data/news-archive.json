@@ -1,14 +1,144 @@
 [
   {
-    "id": "archive::hug-hondius-h2h-2026-11",
-    "publishedAt": "2026-11-13T09:00:00.000Z",
-    "source": "Geneva University Hospitals (HUG)",
-    "title": "Hantavirus on board the M/V Hondius: human-to-human transmission confirmed",
-    "url": "https://www.hug.ch/en/medias/press-release/hantavirus-board-mv-hondius-human-human-transmission-confirmed",
-    "summary": "Genome sequencing of virus from 10 of the 13 patients points to a single rodent-to-human spillover on land, followed by person-to-person spread among passengers.",
+    "id": "google-news-cruise::CBMiiwFBVV95cUxNNnhJVG5GQ1JPLTFLaUZ1NXBRUnBKLS1jOWdTMlp6RGl3Z3dpY1hab1p0YlJJeE9yQjlGNklFZDhMUjBMSDBVLW81MlE3WEpYWklDS2pZbnc0cUEtWVExMnJadjMzVXBCeEZlaVJRdlg0aGNKNTN5d01aaXZoWmZ2NDcyOG43c1FqQkxR",
+    "publishedAt": "2026-12-28T17:43:47.000Z",
+    "source": "Impakter",
+    "via": "Google News",
+    "title": "Why Florida’s Choice of Surgeon General Matters Beyond Borders",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNnhJVG5GQ1JPLTFLaUZ1NXBRUnBKLS1jOWdTMlp6RGl3Z3dpY1hab1p0YlJJeE9yQjlGNklFZDhMUjBMSDBVLW81MlE3WEpYWklDS2pZbnc0cUEtWVExMnJadjMzVXBCeEZlaVJRdlg0aGNKNTN5d01aaXZoWmZ2NDcyOG43c1FqQkxR?oc=5",
+    "summary": "",
     "tags": [
-      "research",
-      "andes",
+      "cruise",
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMiqAFBVV95cUxQdUt2eVJraHhON2FiME5xbmttcGRiVU9LRnNqbk8yQlNRRHR4dzhMdHZXWEJxOEl5ZUNXRFlsS21SRmhHdkxOek05RWhiRXY3VjFENXFoR29ma0RLRlFEd2hKSE5RMVpJRFRmbTFMSTdrbUFOQ2k3bElueG9nZ2JsXzRCQjBWLWhmNGs2WFRUYWI0NGxiWlFwYkJQV3ZVNzVubU51N2FnNmo",
+    "publishedAt": "2026-12-27T17:10:54.000Z",
+    "source": "HESPRESS English - Morocco News",
+    "via": "Google News",
+    "title": "Morocco reports no recent detection of COVID-19 or new PJ.2.1 variant",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdUt2eVJraHhON2FiME5xbmttcGRiVU9LRnNqbk8yQlNRRHR4dzhMdHZXWEJxOEl5ZUNXRFlsS21SRmhHdkxOek05RWhiRXY3VjFENXFoR29ma0RLRlFEd2hKSE5RMVpJRFRmbTFMSTdrbUFOQ2k3bElueG9nZ2JsXzRCQjBWLWhmNGs2WFRUYWI0NGxiWlFwYkJQV3ZVNzVubU51N2FnNmo?oc=5",
+    "summary": "",
+    "tags": [
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMizAFBVV95cUxQRUVpem0xdjVpdjAxUE9qdjc5aWpYVDdMQmNHdjhyYmxqdGxXQ0NwQjVaZzVfQ2ljbFdfSVBPTllsOGRwNkdDQlBldVVJWXRDZ3NRajdkTUUxbDQ1VFZVY2ZPX25LRHU5bTFoQTN0b1NINUxqay1OM0pvbDhQbTZJbkRTNDhacXEyTDhValdTdjRaV1ZyZHpnZjRoTlV2a1ZwaVpBZVlTWndaaFVPMTBFQlBWdFdVMmgwUk94M3FlYlZrZ0h3OUJCYlQ0SFTSAdIBQVVfeXFMTVBXbzdhVkJEUEdqdXU5NHJTbXFha1hYMm9xZkVNMGhVeGFOaHJwazRUUHpUQTRRR0dJOEtzbFhZZVdnVWJab04yMFp1aE9BTDJNYU9CTTJtLUpGN01Jd2lhNW00MmhSRHdfRE5pQnhYSUxnYVc3SF9DMWJXUDBuMjIwYXRlcXQ1YTFyb1RhU1NyaXprV3BfOTMyRDJsUGtjSVQ1VUNud2RfTlNCX3NQT0JMVFp6SlR6ZEEweVR3Z2JyQkVoalVpVTNnUEs4VUdjX013",
+    "publishedAt": "2026-12-23T15:23:00.000Z",
+    "source": "WION",
+    "via": "Google News",
+    "title": "Yearender 2026: Gold, Iran, Hantavirus among world’s 10 most searched news topics | Full list",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQRUVpem0xdjVpdjAxUE9qdjc5aWpYVDdMQmNHdjhyYmxqdGxXQ0NwQjVaZzVfQ2ljbFdfSVBPTllsOGRwNkdDQlBldVVJWXRDZ3NRajdkTUUxbDQ1VFZVY2ZPX25LRHU5bTFoQTN0b1NINUxqay1OM0pvbDhQbTZJbkRTNDhacXEyTDhValdTdjRaV1ZyZHpnZjRoTlV2a1ZwaVpBZVlTWndaaFVPMTBFQlBWdFdVMmgwUk94M3FlYlZrZ0h3OUJCYlQ0SFTSAdIBQVVfeXFMTVBXbzdhVkJEUEdqdXU5NHJTbXFha1hYMm9xZkVNMGhVeGFOaHJwazRUUHpUQTRRR0dJOEtzbFhZZVdnVWJab04yMFp1aE9BTDJNYU9CTTJtLUpGN01Jd2lhNW00MmhSRHdfRE5pQnhYSUxnYVc3SF9DMWJXUDBuMjIwYXRlcXQ1YTFyb1RhU1NyaXprV3BfOTMyRDJsUGtjSVQ1VUNud2RfTlNCX3NQT0JMVFp6SlR6ZEEweVR3Z2JyQkVoalVpVTNnUEs4VUdjX013?oc=5",
+    "summary": "",
+    "tags": [
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMiuwFBVV95cUxNOTFPVTZzSFVITEhLZTV4SWJVZXZWU2ZRbmhlNUl2b09vQ1doeFU2XzFQWEVzbFVCczJ1RktIODV6MDgtOWVyMk56Um05eFJ2YW8tdnZfeGZzY2xGa1RaSWMtLTRSUzVHb3pZTXdQQko3NGVBMmd3UzNIRXdMbk1pWDJEYVVHT2xuMmlkSEFNa0Z4cDhBck8zNUNZOFhfckRQY0piZmVRMWY3X3UyeV9MUHFVZ1hIcUI4V2hV",
+    "publishedAt": "2026-12-16T08:00:00.000Z",
+    "source": "CIDRAP",
+    "via": "Google News",
+    "title": "Scientists discover new hantavirus, plus a novel arenavirus that has likely been silently spreading for millions of years",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNOTFPVTZzSFVITEhLZTV4SWJVZXZWU2ZRbmhlNUl2b09vQ1doeFU2XzFQWEVzbFVCczJ1RktIODV6MDgtOWVyMk56Um05eFJ2YW8tdnZfeGZzY2xGa1RaSWMtLTRSUzVHb3pZTXdQQko3NGVBMmd3UzNIRXdMbk1pWDJEYVVHT2xuMmlkSEFNa0Z4cDhBck8zNUNZOFhfckRQY0piZmVRMWY3X3UyeV9MUHFVZ1hIcUI4V2hV?oc=5",
+    "summary": "",
+    "tags": [
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMinwFBVV95cUxNU1B2ZnNsYzNKQWZabVlTR3FxY1FvaEtiLXhoQm1XRVpXUmh1Zm4tc002RG9lYWRSRHgtaldIUUxhVmVhTFU4Ung4OWh1LXd3Z1RtMTFkdnJ2T0Q4RkFBTFFIaFlMOUkydlJkQjFRR1ppUjcwRzJGR3laN0dhTUdDS09EUHFMM3VlcFMwcWdFZVRoMk1FYXB6bzZVYXgtd2s",
+    "publishedAt": "2026-12-07T09:53:51.000Z",
+    "source": "European Centre for Disease Prevention and Control (ECDC)",
+    "via": "Google News",
+    "title": "Hantavirus - timeline",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU1B2ZnNsYzNKQWZabVlTR3FxY1FvaEtiLXhoQm1XRVpXUmh1Zm4tc002RG9lYWRSRHgtaldIUUxhVmVhTFU4Ung4OWh1LXd3Z1RtMTFkdnJ2T0Q4RkFBTFFIaFlMOUkydlJkQjFRR1ppUjcwRzJGR3laN0dhTUdDS09EUHFMM3VlcFMwcWdFZVRoMk1FYXB6bzZVYXgtd2s?oc=5",
+    "summary": "",
+    "tags": [
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMieEFVX3lxTE94eXN2UXNaTmhqTlZJbzVfaTR5b1dQVUtSM1hMQXRtVjJaclgteEtGWjFIR25tMmdCa3hZbEdRNDFSNmJfZGhLTkh2S2JjWEl3UWdmczN4aks2Sm5zZmpjU2JHNXVPd0pMTENTOXc5bTU2N2pJbnh1aA",
+    "publishedAt": "2026-12-03T11:34:07.000Z",
+    "source": "the-innovation.org",
+    "via": "Google News",
+    "title": "From viral entry to host-directed therapy: Mechanistic advances in hantavirus pathogenesis and prevention",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE94eXN2UXNaTmhqTlZJbzVfaTR5b1dQVUtSM1hMQXRtVjJaclgteEtGWjFIR25tMmdCa3hZbEdRNDFSNmJfZGhLTkh2S2JjWEl3UWdmczN4aks2Sm5zZmpjU2JHNXVPd0pMTENTOXc5bTU2N2pJbnh1aA?oc=5",
+    "summary": "",
+    "tags": [
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMi1AFBVV95cUxQamE4UDIwOVVjaFpzMFk2Y21fWHBZc0t1VDBnUUlKQkR4b2hWbDNNZFp5NjBHMjltN0xTdHBUT1M5bE9HX29WT3NJOS1YREtRWk1ndXU0Vy1NdjJyd0E2V0R3dEZiY25ybDFwRmtFXzY4UE1jb2RiTkE1M3BqcjBvRlM4M29SeG5xSjBJZlFNdTZ1YlZkOHkyV3RZZm55ZkV3YXZCMTBXcDk3ZHRfdEFlUEhOUkxidHJjalFnUmw3U2ItVXhDQm9hQnFiLW1ERXVXQlhBVg",
+    "publishedAt": "2026-11-25T08:00:00.000Z",
+    "source": "Respiratory Therapy",
+    "via": "Google News",
+    "title": "Studies Trace Cruise Ship Hantavirus to Patagonia",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQamE4UDIwOVVjaFpzMFk2Y21fWHBZc0t1VDBnUUlKQkR4b2hWbDNNZFp5NjBHMjltN0xTdHBUT1M5bE9HX29WT3NJOS1YREtRWk1ndXU0Vy1NdjJyd0E2V0R3dEZiY25ybDFwRmtFXzY4UE1jb2RiTkE1M3BqcjBvRlM4M29SeG5xSjBJZlFNdTZ1YlZkOHkyV3RZZm55ZkV3YXZCMTBXcDk3ZHRfdEFlUEhOUkxidHJjalFnUmw3U2ItVXhDQm9hQnFiLW1ERXVXQlhBVg?oc=5",
+    "summary": "",
+    "tags": [
+      "news",
+      "cruise"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMirAFBVV95cUxQblZTM00wSDI1V281Z2tDOHA2OGxuaC1OX254WjZ5WU00RDVnalRpa0VUd1ZtNWxvdEQyeldWV1JQYVRENlVGeF9PaWZWNWwwVHVIU19VXzRfYXNrdjBjRkFDeWF6d0dOZHlScHNyT2dlY2QxV2ZFVWhPa3BRSnljQ1RnMXJYV1NpcElNektwLTZTTmQzQXVUNXNXclR0ZmctbWJOYlljd3FLSHRR",
+    "publishedAt": "2026-11-20T08:00:00.000Z",
+    "source": "Gavi, the Vaccine Alliance",
+    "via": "Google News",
+    "title": "Death on the high seas: scientists unravel how hantavirus spread aboard the MV Hondius",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQblZTM00wSDI1V281Z2tDOHA2OGxuaC1OX254WjZ5WU00RDVnalRpa0VUd1ZtNWxvdEQyeldWV1JQYVRENlVGeF9PaWZWNWwwVHVIU19VXzRfYXNrdjBjRkFDeWF6d0dOZHlScHNyT2dlY2QxV2ZFVWhPa3BRSnljQ1RnMXJYV1NpcElNektwLTZTTmQzQXVUNXNXclR0ZmctbWJOYlljd3FLSHRR?oc=5",
+    "summary": "",
+    "tags": [
+      "news",
+      "cruise"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMivwFBVV95cUxPUC12X1hQMnNsV1hGY0l2TW9tQ2JlWnNIZFVVaFVNR3RDeHFVRWFjMEdmclAyb2VOaW5KQWYzS3NTNjBVWVVMQmEzT2NJSDdONEJVQ3FZYlMySDRoeGFEMk1rX3U0bVRlaGFSbUFVTGZxZVlTcDVOTGhIc3Eyd2FhUDFGemo5cUE3WXYzVTI1TzdUT2tCRWdtcWdrcWxqNDA3eDBNNlFfajM2cDNuTXFpWFRGMXN3ZjVjSm84NHg5MA",
+    "publishedAt": "2026-11-18T08:00:00.000Z",
+    "source": "CIDRAP",
+    "via": "Google News",
+    "title": "Analysis finds no definitive link between hantavirus that caused cruise ship outbreak and outbreak strain in Argentina",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPUC12X1hQMnNsV1hGY0l2TW9tQ2JlWnNIZFVVaFVNR3RDeHFVRWFjMEdmclAyb2VOaW5KQWYzS3NTNjBVWVVMQmEzT2NJSDdONEJVQ3FZYlMySDRoeGFEMk1rX3U0bVRlaGFSbUFVTGZxZVlTcDVOTGhIc3Eyd2FhUDFGemo5cUE3WXYzVTI1TzdUT2tCRWdtcWdrcWxqNDA3eDBNNlFfajM2cDNuTXFpWFRGMXN3ZjVjSm84NHg5MA?oc=5",
+    "summary": "",
+    "tags": [
+      "news",
+      "cruise"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMi6gFBVV95cUxOSjFyaDdKMTI2YnN4YlRVdnBUbnpOLWlhdWkwWXJNb1RXTldpT0NrSU5TU0Z6QkdmakN1V1N4Y3g5a29VcHNGWXNGbkphSEJTek1vZWJtOFNkcmJrOEw1MjRyNTFLeHZVNDlFV29ERWJxZGdZZEswbTRlTGg0YW5JZlRjVjRSOUt0dGFyMDBaYUgxUFIycWp1bkhUd0U2Z1lnTHpEUUNyUlpiN2dQbXphWG1XZ0VYd2VjYzNNOGctVmhkU21hWUxacGpCQ3B0Y01FQTVjbll0X01pd2VYVVJIUWpHNGxUTEZtZkE",
+    "publishedAt": "2026-11-16T08:00:00.000Z",
+    "source": "Respiratory Therapy",
+    "via": "Google News",
+    "title": "Person-to-Person Hantavirus Transmission Confirmed on Cruise Ship",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOSjFyaDdKMTI2YnN4YlRVdnBUbnpOLWlhdWkwWXJNb1RXTldpT0NrSU5TU0Z6QkdmakN1V1N4Y3g5a29VcHNGWXNGbkphSEJTek1vZWJtOFNkcmJrOEw1MjRyNTFLeHZVNDlFV29ERWJxZGdZZEswbTRlTGg0YW5JZlRjVjRSOUt0dGFyMDBaYUgxUFIycWp1bkhUd0U2Z1lnTHpEUUNyUlpiN2dQbXphWG1XZ0VYd2VjYzNNOGctVmhkU21hWUxacGpCQ3B0Y01FQTVjbll0X01pd2VYVVJIUWpHNGxUTEZtZkE?oc=5",
+    "summary": "",
+    "tags": [
+      "news",
       "cruise"
     ],
     "tier": "media",
@@ -21,6 +151,21 @@
     "title": "Human-to-human hantavirus spread confirmed on cruise ship",
     "url": "https://medicalxpress.com/news/2026-11-human-hantavirus-cruise-ship.html",
     "summary": "Coverage of the Science study: the outbreak strain closely matches Andes virus circulating naturally in Argentine Patagonia.",
+    "tags": [
+      "research",
+      "andes",
+      "cruise"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "archive::hug-hondius-h2h-2026-11",
+    "publishedAt": "2026-11-13T09:00:00.000Z",
+    "source": "Geneva University Hospitals (HUG)",
+    "title": "Hantavirus on board the M/V Hondius: human-to-human transmission confirmed",
+    "url": "https://www.hug.ch/en/medias/press-release/hantavirus-board-mv-hondius-human-human-transmission-confirmed",
+    "summary": "Genome sequencing of virus from 10 of the 13 patients points to a single rodent-to-human spillover on land, followed by person-to-person spread among passengers.",
     "tags": [
       "research",
       "andes",
@@ -45,12 +190,39 @@
     "cluster": true
   },
   {
+    "id": "cdc-newsroom::https://tools.cdc.gov/api/embed/downloader/download.asp?m=132608&c=765898&_=229379C53BCC94B18BA56AE537880EA9F1176A7C6AD62E51313ECFE992A64E70",
+    "publishedAt": "2026-06-24T18:49:00.000Z",
+    "source": "U.S. CDC Newsroom",
+    "title": "Transcript - Update on CDC's Hantavirus Response - 6/24/26",
+    "url": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=132608&c=765898",
+    "summary": "Transcript for an Update on CDC's Hantavirus Response - 6/24/26",
+    "tags": [
+      "cdc"
+    ],
+    "tier": "official",
+    "cluster": false
+  },
+  {
     "id": "archive::azfamily-arizona-death-2026-06",
     "publishedAt": "2026-06-03T12:00:00.000Z",
     "source": "azfamily",
     "title": "First hantavirus death reported in Arizona in 2026",
     "url": "https://www.azfamily.com/2026/06/03/first-hantavirus-death-reported-arizona-2026/",
     "summary": "Arizona's first hantavirus death of the year, a Mohave County resident, was caused by Sin Nombre virus and was not linked to the cruise ship.",
+    "tags": [
+      "usa",
+      "sin nombre"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "archive::kjzz-mohave-death-2026-06",
+    "publishedAt": "2026-06-01T20:00:00.000Z",
+    "source": "KJZZ",
+    "title": "Mohave County reports hantavirus death unrelated to recent cruise ship cases",
+    "url": "https://www.kjzz.org/science/2026-06-01/mohave-county-reports-hantavirus-death-unrelated-to-recent-cruise-ship-cases",
+    "summary": "The Arizona death involved Sin Nombre virus, carried by deer mice, a different strain from the Andes virus on the MV Hondius.",
     "tags": [
       "usa",
       "sin nombre"
@@ -70,20 +242,6 @@
       "sin nombre"
     ],
     "tier": "official",
-    "cluster": false
-  },
-  {
-    "id": "archive::kjzz-mohave-death-2026-06",
-    "publishedAt": "2026-06-01T20:00:00.000Z",
-    "source": "KJZZ",
-    "title": "Mohave County reports hantavirus death unrelated to recent cruise ship cases",
-    "url": "https://www.kjzz.org/science/2026-06-01/mohave-county-reports-hantavirus-death-unrelated-to-recent-cruise-ship-cases",
-    "summary": "The Arizona death involved Sin Nombre virus, carried by deer mice, a different strain from the Andes virus on the MV Hondius.",
-    "tags": [
-      "usa",
-      "sin nombre"
-    ],
-    "tier": "media",
     "cluster": false
   },
   {
