@@ -98,14 +98,13 @@ export default function AboutPage() {
             Refresh cadence
           </h2>
           <p className="text-[15px]">
-            The country dataset has a <strong>daily target refresh at 12:00
-            UTC</strong>. A GitHub Action runs 30 minutes before that window,
-            scans the last 24 hours of outbreak signal from WHO, CDC, ECDC,
-            PAHO, Africa CDC, and major news media, and posts a review
-            digest as a pull request. A maintainer reads the digest, updates
-            any country numbers that moved, and merges — which triggers an
-            automatic deploy. If nothing moved, the PR is closed and the
-            site stands on yesterday's review.
+            Country figures change <strong>when a health authority publishes
+            a new report</strong>, which for many countries is once a year.
+            Each country page shows the year its numbers cover and the
+            report they come from. Once a day an automated check scans
+            bulletins and news from WHO, CDC, ECDC, PAHO, Africa CDC, and
+            major media, and prepares a digest for a maintainer to review.
+            That check does not change any case numbers by itself.
           </p>
           <p className="mt-3 text-[15px]">
             The <Link href="/" className="text-[#fca5a5] hover:text-white">live
@@ -129,10 +128,9 @@ export default function AboutPage() {
             </li>
             <li>
               <strong className="text-[#f0f4ff]">Estimates vs.
-              confirmed.</strong> Numbers are confirmed cases as reported by
-              the primary authority. Where an authority publishes only a
-              range, we use the midpoint and flag this in the country
-              detail. WHO baseline estimates for the global annual burden
+              confirmed.</strong> Most numbers are cases as reported in the
+              cited source. Where we could not match a figure to a published
+              report, the country page labels it an unconfirmed estimate. WHO baseline estimates for the global annual burden
               are 10,000 – 100,000 cases.
             </li>
             <li>

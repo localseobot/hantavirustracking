@@ -17,7 +17,7 @@ export const revalidate = 300;
 
 const TITLE = "Hantavirus Map — Global Cases & Outbreaks by Country";
 const DESCRIPTION =
-  "Interactive hantavirus map, updated daily: confirmed cases, deaths and fatality rate for every reporting country, from WHO, CDC, ECDC, PAHO and health ministries.";
+  "Interactive hantavirus map: confirmed cases, deaths and fatality rate by country, from the latest PAHO, ECDC and national health reports, plus live outbreak news.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -26,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Hantavirus Tracking — Global Case & Outbreak Dashboard",
   description:
-    "Daily-updated hantavirus tracker: confirmed cases, deaths and fatality rate for every reporting country, from WHO, CDC, ECDC, PAHO and health ministries.",
+    "Hantavirus tracker: confirmed cases, deaths and fatality rate by country, from the latest PAHO, ECDC and national health reports.",
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   // Pages that set their own openGraph replace this block, so they build

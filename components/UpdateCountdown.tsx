@@ -51,13 +51,13 @@ export default function UpdateCountdown({
         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#fbbf24]/30 bg-[#fbbf24]/10 text-[#fbbf24] font-mono text-[10px] uppercase tracking-[0.14em] ${
           className ?? ""
         }`}
-        title={`Next data refresh: ${targetIso}`}
+        title={`Next source check: ${targetIso}`}
       >
         <span
           className="inline-block w-1.5 h-1.5 rounded-full bg-[#fbbf24] animate-pulse"
           aria-hidden
         />
-        Next refresh{" "}
+        Next check{" "}
         <span
           suppressHydrationWarning
           className="tabular-nums text-[#fde68a] normal-case tracking-normal"
@@ -76,7 +76,7 @@ export default function UpdateCountdown({
         }`}
         suppressHydrationWarning
       >
-        Next refresh in <span className="text-[#fde68a]">{display}</span>
+        Next check in <span className="text-[#fde68a]">{display}</span>
       </span>
     );
   }
@@ -93,7 +93,7 @@ export default function UpdateCountdown({
           aria-hidden
         />
         <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#fbbf24] font-mono">
-          Next data refresh
+          Next source check
         </span>
       </div>
       <div

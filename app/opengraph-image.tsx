@@ -76,8 +76,8 @@ export default async function Image() {
             maxWidth: 940,
           }}
         >
-          Cases, deaths, and case-fatality rate by country — compiled daily
-          from WHO, CDC, ECDC, PAHO, and national ministries of health.
+          Cases, deaths, and case-fatality rate by country — compiled
+          from the latest PAHO, ECDC, and national health authority reports.
         </div>
 
         {/* Stat strip */}
