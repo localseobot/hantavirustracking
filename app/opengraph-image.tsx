@@ -25,7 +25,7 @@ export default async function Image() {
           fontFamily: "Inter, system-ui, sans-serif",
         }}
       >
-        {/* Top bar — live chip */}
+        {/* Top bar */}
         <div
           style={{
             display: "flex",
@@ -47,7 +47,7 @@ export default async function Image() {
               boxShadow: "0 0 16px rgba(239,68,68,0.7)",
             }}
           />
-          Live · WHO multi-country cluster
+          Cases and deaths by country
         </div>
 
         {/* Headline */}

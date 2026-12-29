@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { formatDate } from "@/lib/data/blog";
+import { HONDIUS_OUTCOME } from "@/lib/data/outbreak-hondius";
 import Counters from "./Counters";
 import UpdateCountdown from "./UpdateCountdown";
 
@@ -6,15 +9,18 @@ export default function Hero({ dataAsOf }: { dataAsOf: string }) {
     <section className="relative overflow-hidden border-b border-white/[0.07]">
       <div className="mx-auto max-w-7xl px-4 md:px-6 pt-10 md:pt-16 pb-8 md:pb-10">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#ef4444]/30 bg-[#ef4444]/10">
+          <Link
+            href="/outbreaks/mv-hondius"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#34d399]/40 bg-[#34d399]/10 hover:bg-[#34d399]/20 transition"
+          >
             <span
-              className="inline-block w-1.5 h-1.5 rounded-full bg-[#ef4444] hanta-pulse"
+              className="inline-block w-1.5 h-1.5 rounded-full bg-[#34d399]"
               aria-hidden
             />
-            <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#fca5a5]">
-              Live · WHO multi-country cluster
+            <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6ee7b7]">
+              MV Hondius outbreak over · {formatDate(HONDIUS_OUTCOME.declaredOver)}
             </span>
-          </span>
+          </Link>
           <UpdateCountdown variant="compact" />
         </div>
         <h1 className="font-syne text-4xl md:text-6xl font-bold tracking-tight text-[#f0f4ff] max-w-3xl">
