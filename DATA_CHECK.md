@@ -1,7 +1,7 @@
-# Daily data check — 2026-12-28
+# Daily data check — 2027-01-01
 
 _Generated automatically. Reviewed against the production `/api/news`_
-_endpoint at 2026-12-28T21:38:14.058Z._
+_endpoint at 2027-01-01T18:57:42.644Z._
 
 ## Summary
 
@@ -9,7 +9,7 @@ _endpoint at 2026-12-28T21:38:14.058Z._
   - From official sources (WHO / CDC / ECDC / PAHO / Africa CDC): **0**
   - From news media: **0**
 - Non-cluster items from official sources in last 24 h: **0**
-- Total live items currently aggregated: **209**
+- Total live items currently aggregated: **206**
 - Distinct numeric mentions extracted from cluster items: **0**
 
 ## Manual review checklist

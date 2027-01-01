@@ -1,5 +1,62 @@
 [
   {
+    "id": "google-news::CBMinAJBVV95cUxNVnVJWkpaTzQ5c3F4bDNCWVpjY3pPS1N2VDdRVGdHZGppWTd6MV9iOGdWSWhZbDhTSjNDcG9kM3NWNU40N0VOMjVvR3BldFBMMDFRQ3BwekU0b2I5cmRqbWpHc1NlNHRCOTk5cmpSc1oxVTVHMUFIc25maDJxYXFUbHpnRDZCdjFMR3RBZU1uR2oyYWlVcFhlYkxLN1RGcnhabkFYbmJGY21ESWNCbVdGbEQ0Rkl1NjUxRXlaemZYYmlYV1plU0FyaDhFeDVtQUJOdWota3oxcjhUemgtM1dOd1B4ak9XZjdXRmhJZUkxVzJiQjVfRWt5UFMxZ1JpSXZrVTdCVTVvdjgyUG51V1ZxM0hnM3ZMNTZpSkJoMw",
+    "publishedAt": "2026-12-31T15:05:54.000Z",
+    "source": "WRGB",
+    "via": "Google News",
+    "title": "Top news searches of 2026: election results, hantavirus and Iran lead the list",
+    "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNVnVJWkpaTzQ5c3F4bDNCWVpjY3pPS1N2VDdRVGdHZGppWTd6MV9iOGdWSWhZbDhTSjNDcG9kM3NWNU40N0VOMjVvR3BldFBMMDFRQ3BwekU0b2I5cmRqbWpHc1NlNHRCOTk5cmpSc1oxVTVHMUFIc25maDJxYXFUbHpnRDZCdjFMR3RBZU1uR2oyYWlVcFhlYkxLN1RGcnhabkFYbmJGY21ESWNCbVdGbEQ0Rkl1NjUxRXlaemZYYmlYV1plU0FyaDhFeDVtQUJOdWota3oxcjhUemgtM1dOd1B4ak9XZjdXRmhJZUkxVzJiQjVfRWt5UFMxZ1JpSXZrVTdCVTVvdjgyUG51V1ZxM0hnM3ZMNTZpSkJoMw?oc=5",
+    "summary": "",
+    "tags": [
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMifkFVX3lxTE16eWRTbjNfV1Jfel91ckpXMWs4YndxQ09jMUU0OFd0VGp4SFFxRUpRc1p5MGdDRXlpT1pGNW1xMUpGZmxtQmN3RURwREVLRTVjRU1CSXVqcW1ROENJWUI3QlZ2cllVMEdUdll4YjNzejhqSHVnWkRSb1RJYmY2QQ",
+    "publishedAt": "2026-12-30T02:18:36.000Z",
+    "source": "Outbreak News Today",
+    "via": "Google News",
+    "title": "Argentina reports 3 recent cases of Andes hantavirus",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE16eWRTbjNfV1Jfel91ckpXMWs4YndxQ09jMUU0OFd0VGp4SFFxRUpRc1p5MGdDRXlpT1pGNW1xMUpGZmxtQmN3RURwREVLRTVjRU1CSXVqcW1ROENJWUI3QlZ2cllVMEdUdll4YjNzejhqSHVnWkRSb1RJYmY2QQ?oc=5",
+    "summary": "",
+    "tags": [
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMiqwFBVV95cUxQazNERkhQUTJMWXQ4YzZkaXM3RGQ5cHA0N21NWWlXN0Y3QnI2bUNNQllwdHdGajhlaWZ6dzZuQi1odGFqX0Y4MHBXOWdSWGZCSTRhZEM2eG01RVJBTVhMUHR0MEJGZnMyYm13SXJEb2UtVmdBd1lWQ3JBY1N4bUJURy04MFFtaW1IQVZpeGpFYWtUOTVQendCaXIxNlRoUHlsVTNsNlZGcVZ3MFU",
+    "publishedAt": "2026-12-29T13:00:00.000Z",
+    "source": "BioWorld News",
+    "via": "Google News",
+    "title": "Hantavirus a textbook case, but DRC conflict thwarts Ebola response",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQazNERkhQUTJMWXQ4YzZkaXM3RGQ5cHA0N21NWWlXN0Y3QnI2bUNNQllwdHdGajhlaWZ6dzZuQi1odGFqX0Y4MHBXOWdSWGZCSTRhZEM2eG01RVJBTVhMUHR0MEJGZnMyYm13SXJEb2UtVmdBd1lWQ3JBY1N4bUJURy04MFFtaW1IQVZpeGpFYWtUOTVQendCaXIxNlRoUHlsVTNsNlZGcVZ3MFU?oc=5",
+    "summary": "",
+    "tags": [
+      "news"
+    ],
+    "tier": "media",
+    "cluster": false
+  },
+  {
+    "id": "google-news::CBMiowFBVV95cUxPaVFxQTZQbEFJdm9jTU5qVFFlbUh1Z2tCRDhCZHBlY3NneVhwN0VEV1lJOUlZVjVoNUxfMGVsbmVpcGkwVTF6TWVRWTlhb0xSamJaZU5QMFJoZ0lNME1BT0FoRlJCSmNnWW81cXN0QVBqb2RhSWhJTDRmYWE4eW4tcUdMVlFjcTBVVTVCMGFKOF9RMjhUX2ZJTFRnTzVyLW0zbk930gGoAUFVX3lxTE50VnEwRi1SSDJvaTZ0Z2VjVjZaNWlrZGlZa3BneElvZjJzcUZoRWlIZ0hXTzV4QW1TY21oVVRuMVRGZHB5X09fU3NFVWhtVVpNN3Q2aWR3UkpUM3lOamItODI2R2VWdnhjRnhQNC1ub1hqQzhmUUVRVG5idWt1Q0VIcVQ2NzRVWUF4N1NWclk4ZVZqSEF4RHBFYUpzNnl5SHZMbDhYdHlRMw",
+    "publishedAt": "2026-12-29T02:47:25.000Z",
+    "source": "ABC News - Breaking News, Latest News and Videos",
+    "via": "Google News",
+    "title": "3 dead in suspected hantavirus outbreak aboard a cruise ship: What to know",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaVFxQTZQbEFJdm9jTU5qVFFlbUh1Z2tCRDhCZHBlY3NneVhwN0VEV1lJOUlZVjVoNUxfMGVsbmVpcGkwVTF6TWVRWTlhb0xSamJaZU5QMFJoZ0lNME1BT0FoRlJCSmNnWW81cXN0QVBqb2RhSWhJTDRmYWE4eW4tcUdMVlFjcTBVVTVCMGFKOF9RMjhUX2ZJTFRnTzVyLW0zbk930gGoAUFVX3lxTE50VnEwRi1SSDJvaTZ0Z2VjVjZaNWlrZGlZa3BneElvZjJzcUZoRWlIZ0hXTzV4QW1TY21oVVRuMVRGZHB5X09fU3NFVWhtVVpNN3Q2aWR3UkpUM3lOamItODI2R2VWdnhjRnhQNC1ub1hqQzhmUUVRVG5idWt1Q0VIcVQ2NzRVWUF4N1NWclk4ZVZqSEF4RHBFYUpzNnl5SHZMbDhYdHlRMw?oc=5",
+    "summary": "",
+    "tags": [
+      "news",
+      "cruise"
+    ],
+    "tier": "media",
+    "cluster": true
+  },
+  {
     "id": "google-news-cruise::CBMiiwFBVV95cUxNNnhJVG5GQ1JPLTFLaUZ1NXBRUnBKLS1jOWdTMlp6RGl3Z3dpY1hab1p0YlJJeE9yQjlGNklFZDhMUjBMSDBVLW81MlE3WEpYWklDS2pZbnc0cUEtWVExMnJadjMzVXBCeEZlaVJRdlg0aGNKNTN5d01aaXZoWmZ2NDcyOG43c1FqQkxR",
     "publishedAt": "2026-12-28T17:43:47.000Z",
     "source": "Impakter",
